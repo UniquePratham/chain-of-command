@@ -1,0 +1,30 @@
+# Fly.io config. Deploy: fly launch --no-deploy, then fly deploy.
+# Free allowance covers a small always-on machine.
+app = "chain-of-command"
+primary_region = "sin"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  COC_PROFILE = "keyless"
+  COC_TRANSPORT = "streamable-http"
+  COC_DB = "/tmp/coc_runs.db"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/healthz"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
