@@ -3,10 +3,37 @@
 A self-assembling team of agents that answers one prompt and shows what each
 claim rests on. Built for SEED Hackathon 2026, Brief 02: Multi-Agent Systems.
 
+**Submission status:** see [SUBMISSION.md](SUBMISSION.md) for the four required
+items and exactly what remains. Validate at any time with:
+
+```bash
+python scripts/validate_submission.py
+```
+
 The system is not a chat demo. Its differentiator is that every material claim
 in the final answer is either backed by stored evidence or explicitly labelled
 unresolved. Reviewers reject a specific claim and send it back to the agent that
 wrote it.
+
+## Public MCP endpoint
+
+The endpoint the judges connect to needs **no login, no key and no token**. The
+default profile is `keyless`, which answers arbitrary prompts from real retrieved
+sources.
+
+```bash
+docker build -t chain-of-command .
+docker run -p 8080:8080 -e PORT=8080 chain-of-command
+```
+
+Then the endpoint is `http://localhost:8080/mcp`. For public hosting see
+[docs/DEPLOY.md](docs/DEPLOY.md) — Render, Fly, Docker or Vercel, all configured.
+
+Verify a deployed endpoint the way a judge will:
+
+```bash
+python scripts/validate_submission.py https://your-url/mcp
+```
 
 ## What it does
 
@@ -55,6 +82,7 @@ the environment. A caller passes a profile *name*, never a key.
 
 | Profile | What it is | Needs a key |
 |---|---|---|
+| `keyless` | Answers from real retrieved sources. **The default.** | no |
 | `mock` | Deterministic, not a language model. Exercises the machinery. | no |
 | `replay` | Recorded real-model output, replayed verbatim. | no |
 | `small` | Live OpenRouter free-tier model. | yes |
@@ -105,14 +133,22 @@ python -m coc.cli serve --transport stdio
 
 | Tool | Purpose |
 |---|---|
-| `list_model_profiles()` | Which models are configured. Never returns keys. |
-| `list_tools_available()` | The allowlisted tool surface. |
-| `run_team_task(prompt, profile, max_workers, max_review_rounds, include_baseline, use_tools)` | Start a run |
-| `get_run_status(run_id)` | Poll stage, progress, errors |
-| `get_run_report(run_id)` | Answer, claims, metrics |
-| `get_run_evidence(run_id, claim_id)` | Evidence behind a claim |
-| `compare_with_baseline(run_id)` | Team vs single-agent comparison |
-| `cancel_run(run_id)` | Cancel a running task |
+| `run_task(prompt, profile, ...)` | Hand the team one task, get a task id |
+| `get_task_status(task_id)` | Poll stage, progress, errors |
+| `get_task_result(task_id)` | Answer, claims, metrics |
+| `get_task_trace(task_id)` | Which agent did what, and every review issue |
+| `run_single_agent(prompt)` | The single-agent baseline to compare against |
+| `get_task_evidence(task_id, claim_id)` | Evidence behind a claim |
+| `compare_with_baseline(task_id)` | Paired team-vs-baseline comparison |
+| `cancel_task(task_id)` | Cancel a running task |
+| `reset_demo_data()` | Clear stored tasks between tests |
+| `list_tasks(limit)` | Recent tasks |
+| `health()` | Liveness check |
+| `list_model_profiles()` | Configured models. Never returns keys. |
+| `list_tools_available()` | The allowlisted tool surface |
+
+Aliases (`run_team_task`, `get_run_status`, `get_run_report`, `get_run_evidence`,
+`cancel_run`) are kept for the earlier names.
 
 ## Tools workers may call
 
