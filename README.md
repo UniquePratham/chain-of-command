@@ -21,9 +21,10 @@ The endpoint the judges connect to needs **no login, no key and no token**. The
 default profile is `keyless`, which answers arbitrary prompts from real retrieved
 sources.
 
+The image is published, so you can run it without building:
+
 ```bash
-docker build -t chain-of-command .
-docker run -p 8080:8080 -e PORT=8080 chain-of-command
+docker run -p 8080:8080 -e PORT=8080 uniquepratham/chain-of-command:latest
 ```
 
 Then the endpoint is `http://localhost:8080/mcp`. For public hosting see

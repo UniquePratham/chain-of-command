@@ -56,6 +56,14 @@ https://chain-of-command.fly.dev/mcp
 
 ## Option C — Docker anywhere (VPS, Railway, Koyeb, Cloud Run)
 
+The image is published, so no build is needed:
+
+```bash
+docker run -p 8080:8080 -e PORT=8080 uniquepratham/chain-of-command:latest
+```
+
+Or build it yourself:
+
 ```bash
 docker build -t chain-of-command .
 docker run -p 8080:8080 -e PORT=8080 chain-of-command

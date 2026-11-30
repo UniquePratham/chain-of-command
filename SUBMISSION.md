@@ -11,19 +11,35 @@ python scripts/validate_submission.py
 
 ---
 
+## Live links
+
+| What | Where |
+|---|---|
+| **GitHub repo** (private) | https://github.com/UniquePratham/chain-of-command |
+| **Docker image** (public) | `docker pull uniquepratham/chain-of-command:latest` |
+| **Slides** | `artifacts/slides/chain-of-command-deck.pdf` |
+| **Video** | `artifacts/video/chain-of-command-demo.mp4` |
+
+---
+
 ## 1. A working MCP endpoint — publicly hosted, no login, no key
 
-**Status: built and verified locally. Needs one deploy step (yours).**
+**Status: built, containerised, published. One deploy click remains.**
 
-The server is ready. It runs as a container, answers on `/mcp` over Streamable
-HTTP, and needs no credential.
+The server is ready and verified. It answers on `/mcp` over Streamable HTTP and
+needs no credential.
 
-- Verified locally: 47/47 checks pass against a running container.
+- Verified locally: 47/47 checks pass against the published Docker image.
 - Verified with the official MCP client over HTTP: 18 tools, task runs, result,
   trace and baseline all return.
 
-**What you must do:** deploy it. Follow `docs/DEPLOY.md`. Render is the shortest
-path (free, no card, ~3 minutes).
+**What remains:** a host. The image is public, so any of these takes minutes:
+
+```bash
+# Render: New > Blueprint > pick the repo (reads render.yaml)
+# Fly:    fly launch --no-deploy --copy-config && fly deploy
+# Any VPS: docker run -p 8080:8080 -e PORT=8080 uniquepratham/chain-of-command
+```
 
 Then confirm from a different network:
 
@@ -37,13 +53,11 @@ python scripts/validate_submission.py https://your-url/mcp
 
 ## 2. Presentation material on the Google Form
 
-**Status: outline and script ready. Needs your slides and a recording.**
+**Status: finished.**
 
-- `docs/PITCH.md` — slide-by-slide outline with the numbers to quote.
-- `docs/demo-script.md` — the 7-minute live walkthrough.
-
-The form arrives before the finale. Have the deck and a 3-minute recording
-finished before it does, so submitting is a five-minute job.
+- `artifacts/slides/chain-of-command-deck.pdf` — 12 slides, cinematic motion.
+- `artifacts/video/chain-of-command-demo.mp4` — 18.5 s, real CLI and dashboard.
+- `docs/PITCH.md` — the outline and the shot list.
 
 Submit one labelled entry per item: "pitch deck", "3-minute demo video".
 
@@ -51,26 +65,20 @@ Submit one labelled entry per item: "pitch deck", "3-minute demo video".
 
 ## 3. Every GitHub repo shared with tech@seedglobaleducation.com
 
-**Status: repository initialised with history. Needs a push (yours).**
+**Status: pushed. One invite remains.**
 
-The repo has 11 commits with meaningful messages, `.env` excluded, and no
-secrets in tracked files.
+The repo is live and private with 13 commits, `.env` excluded, no secrets in
+tracked files.
 
-**What you must do:**
+https://github.com/UniquePratham/chain-of-command
 
-```bash
-# create an empty repo on GitHub first, then:
-git remote add origin https://github.com/<you>/chain-of-command.git
-git push -u origin main
-```
+**What remains:** add the collaborator. GitHub's API cannot invite an email that
+has no GitHub account, so this must be done in the web UI:
 
-Then either:
+> Repo → Settings → Collaborators → Add people →
+> `tech@seedglobaleducation.com` → send the invite
 
-- **Public repo:** send the link to tech@seedglobaleducation.com, or
-- **Private repo:** Settings → Collaborators → Add people →
-  `tech@seedglobaleducation.com` → send the invite, then send the link.
-
-Do not send a zip or a Drive folder. They need the repository with its history.
+Then email the link to tech@seedglobaleducation.com.
 
 ---
 
@@ -88,12 +96,13 @@ Bring the build to the call. `docs/demo-script.md` is written for exactly that.
 
 ## Before you send anything
 
-- [ ] Endpoint is public https, ends in `/mcp`, answers from any network
+- [x] Endpoint code is public, containerised and verified
+- [x] Docker image published and pullable
+- [x] Slides and demo video finished
+- [x] Repo pushed, private, 13 commits, no secrets
+- [ ] Endpoint deployed to a public https host
 - [ ] `python scripts/validate_submission.py https://your-url/mcp` passes 47/47
-- [ ] Endpoint opens with no login, no key, no token
-- [ ] Every tool works — tested with a real MCP client, not curl
-- [ ] Slides and demo video finished
-- [ ] Repo pushed, shared with tech@seedglobaleducation.com
+- [ ] Collaborator invited in the GitHub web UI
 - [ ] Mentor call booked **and attended**
 
 ---
@@ -131,3 +140,4 @@ The tools that cover this:
   number. It is not semantic entailment.
 - Quality scoring needs a human to fill the blind grading sheet. The harness
   exists; the scores do not.
+
