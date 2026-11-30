@@ -1,0 +1,40 @@
+{
+  "tool_count": 18,
+  "tool_names": [
+    "cancel_run",
+    "cancel_task",
+    "compare_with_baseline",
+    "get_run_evidence",
+    "get_run_report",
+    "get_run_status",
+    "get_task_evidence",
+    "get_task_result",
+    "get_task_status",
+    "get_task_trace",
+    "health",
+    "list_model_profiles",
+    "list_tasks",
+    "list_tools_available",
+    "reset_demo_data",
+    "run_single_agent",
+    "run_task",
+    "run_team_task"
+  ],
+  "run": {
+    "status": "completed",
+    "agents": 2,
+    "claims_total": 2,
+    "claims_accepted": 2,
+    "claims_unresolved": 0,
+    "evidence": 2,
+    "model_calls": 5,
+    "wall_clock": 2.14,
+    "answer_chars": 671
+  },
+  "sample_claim": "In computing, a Bloom filter is a space-efficient probabilistic data structure, conceived by Burton Howard Bloom in 1970, that is used to test whether an element is a member of a set. False positive m",
+  "sample_source": "https://en.wikipedia.org/wiki/Bloom_filter",
+  "sample_excerpt": "In computing, a Bloom filter is a space-efficient probabilistic data structure, conceived by Burton Howard Bloom in 1970, that is used to test whether an element is a member of a set. False positive m",
+  "source_lines": 4404,
+  "modules": 21,
+  "commits": 12
+}
