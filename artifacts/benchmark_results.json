@@ -1,0 +1,156 @@
+{
+  "model_profile": "mock",
+  "note": "Mock provider: these numbers exercise the orchestration and review machinery. They are not a quality comparison between models.",
+  "runs": [
+    {
+      "prompt": "Explain how a write-ahead log keeps a database consistent after a crash.",
+      "model_profile": "mock",
+      "team": {
+        "status": "completed",
+        "claims_total": 6,
+        "claims_accepted": 6,
+        "claims_unresolved": 0,
+        "evidence_coverage": 1.0,
+        "model_calls": 7,
+        "total_tokens": 1655,
+        "wall_clock_seconds": 0.000955,
+        "agents_created": 3,
+        "messages_sent": 4,
+        "review_rounds": 2
+      },
+      "baseline": {
+        "status": "completed",
+        "model_calls": 1,
+        "total_tokens": 168,
+        "wall_clock_seconds": 1.5e-05
+      },
+      "cost_ratio": {
+        "model_calls": 7.0,
+        "tokens": 9.85,
+        "wall_clock": 63.67
+      },
+      "note": "The baseline produces no claim/evidence records, so evidence coverage is not comparable across the two arms. Quality must be scored blind by a rubric, not inferred from these counters.",
+      "domain": "technical explanation"
+    },
+    {
+      "prompt": "Compare two approaches to rate limiting an HTTP API and recommend one.",
+      "model_profile": "mock",
+      "team": {
+        "status": "completed",
+        "claims_total": 6,
+        "claims_accepted": 6,
+        "claims_unresolved": 0,
+        "evidence_coverage": 1.0,
+        "model_calls": 8,
+        "total_tokens": 1783,
+        "wall_clock_seconds": 0.000516,
+        "agents_created": 3,
+        "messages_sent": 5,
+        "review_rounds": 2
+      },
+      "baseline": {
+        "status": "completed",
+        "model_calls": 1,
+        "total_tokens": 166,
+        "wall_clock_seconds": 1.5e-05
+      },
+      "cost_ratio": {
+        "model_calls": 8.0,
+        "tokens": 10.74,
+        "wall_clock": 34.4
+      },
+      "note": "The baseline produces no claim/evidence records, so evidence coverage is not comparable across the two arms. Quality must be scored blind by a rubric, not inferred from these counters.",
+      "domain": "evidence-backed comparison"
+    },
+    {
+      "prompt": "Plan a four-week migration from a monolith to two services.",
+      "model_profile": "mock",
+      "team": {
+        "status": "completed",
+        "claims_total": 6,
+        "claims_accepted": 6,
+        "claims_unresolved": 0,
+        "evidence_coverage": 1.0,
+        "model_calls": 9,
+        "total_tokens": 1895,
+        "wall_clock_seconds": 0.000473,
+        "agents_created": 3,
+        "messages_sent": 6,
+        "review_rounds": 2
+      },
+      "baseline": {
+        "status": "completed",
+        "model_calls": 1,
+        "total_tokens": 161,
+        "wall_clock_seconds": 1.2e-05
+      },
+      "cost_ratio": {
+        "model_calls": 9.0,
+        "tokens": 11.77,
+        "wall_clock": 39.42
+      },
+      "note": "The baseline produces no claim/evidence records, so evidence coverage is not comparable across the two arms. Quality must be scored blind by a rubric, not inferred from these counters.",
+      "domain": "structured planning"
+    },
+    {
+      "prompt": "Estimate the monthly cost of serving 10 million requests with a 95 percent cache hit rate.",
+      "model_profile": "mock",
+      "team": {
+        "status": "completed",
+        "claims_total": 6,
+        "claims_accepted": 6,
+        "claims_unresolved": 0,
+        "evidence_coverage": 1.0,
+        "model_calls": 9,
+        "total_tokens": 1930,
+        "wall_clock_seconds": 0.000509,
+        "agents_created": 3,
+        "messages_sent": 6,
+        "review_rounds": 2
+      },
+      "baseline": {
+        "status": "completed",
+        "model_calls": 1,
+        "total_tokens": 176,
+        "wall_clock_seconds": 1.2e-05
+      },
+      "cost_ratio": {
+        "model_calls": 9.0,
+        "tokens": 10.97,
+        "wall_clock": 42.42
+      },
+      "note": "The baseline produces no claim/evidence records, so evidence coverage is not comparable across the two arms. Quality must be scored blind by a rubric, not inferred from these counters.",
+      "domain": "quantitative analysis"
+    },
+    {
+      "prompt": "Summarise the tradeoffs between optimistic and pessimistic locking for a booking system.",
+      "model_profile": "mock",
+      "team": {
+        "status": "completed",
+        "claims_total": 6,
+        "claims_accepted": 6,
+        "claims_unresolved": 0,
+        "evidence_coverage": 1.0,
+        "model_calls": 9,
+        "total_tokens": 1930,
+        "wall_clock_seconds": 0.000462,
+        "agents_created": 3,
+        "messages_sent": 6,
+        "review_rounds": 2
+      },
+      "baseline": {
+        "status": "completed",
+        "model_calls": 1,
+        "total_tokens": 176,
+        "wall_clock_seconds": 1.2e-05
+      },
+      "cost_ratio": {
+        "model_calls": 9.0,
+        "tokens": 10.97,
+        "wall_clock": 38.5
+      },
+      "note": "The baseline produces no claim/evidence records, so evidence coverage is not comparable across the two arms. Quality must be scored blind by a rubric, not inferred from these counters.",
+      "domain": "document synthesis"
+    }
+  ]
+}
