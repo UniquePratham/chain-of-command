@@ -8,292 +8,258 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" id="theme">
 <style>
 /* ------------------------------------------------------------------
-   A light editorial deck with cinematic motion.
-   Serif type, one accent colour, and a motion system built on
-   depth + stagger rather than decoration.
+   A deck built on diagrams, not paragraphs.
+   Sans for UI, serif only for the title. One accent. Big numbers.
    ------------------------------------------------------------------ */
 :root {
-  --ink: #14161b;
-  --body: #3c424d;
-  --quiet: #79808d;
-  --rule: #e3e6eb;
-  --paper: #fcfbf8;
-  --accent: #1f6f5c;
-  --accent-soft: #e9f2ef;
-  --warn: #a8621b;
-  --warn-soft: #fbf1e4;
-  --ease: cubic-bezier(.16,.84,.32,1);
-  --ease-out: cubic-bezier(.22,1,.36,1);
+  --ink: #101318;
+  --body: #414855;
+  --quiet: #7c8492;
+  --rule: #e4e7ec;
+  --paper: #fdfcfa;
+  --accent: #1a6b58;
+  --accent-2: #d9ece6;
+  --warn: #a35c14;
+  --warn-2: #fbeedd;
+  --bad: #b03a3a;
+  --bad-2: #fbe9e9;
+  --ease: cubic-bezier(.22,1,.36,1);
 }
 .reveal {
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-family: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color: var(--body);
 }
-.reveal .slides { text-align: left; perspective: 1400px; }
-.reveal .slides section { padding: 0 10px; }
-.reveal ol, .reveal ul { margin-left: 0; }
+.reveal .slides { text-align: left; }
+.reveal .slides section { padding: 0 8px; }
 .reveal h1, .reveal h2, .reveal h3 {
   font-family: inherit; text-transform: none; color: var(--ink);
-  font-weight: 600; letter-spacing: -0.018em; line-height: 1.12;
+  font-weight: 700; letter-spacing: -0.025em; line-height: 1.1;
 }
-.reveal h1 { font-size: 2.7em; }
-.reveal h2 { font-size: 1.5em; margin: 0 0 0.5em; }
-.reveal p, .reveal li { font-size: 0.74em; line-height: 1.62; color: var(--body); }
-.reveal .lede { font-size: 0.86em; line-height: 1.55; }
+.reveal h1 { font-size: 2.9em; }
+.reveal h2 { font-size: 1.42em; margin: 0 0 0.55em; }
+.reveal p, .reveal li { font-size: 0.7em; line-height: 1.55; color: var(--body); }
 .reveal .quiet { color: var(--quiet); }
-.reveal .accent { color: var(--accent); }
-.reveal strong { color: var(--ink); font-weight: 600; }
+.reveal strong { color: var(--ink); font-weight: 650; }
 .reveal code {
   font-family: "SF Mono", "Cascadia Code", Consolas, monospace;
-  font-size: 0.82em; color: var(--accent); background: var(--accent-soft);
+  font-size: 0.84em; color: var(--accent); background: var(--accent-2);
   padding: 1px 5px; border-radius: 3px;
 }
 .reveal pre {
-  box-shadow: none; background: #f5f4f0; border: 1px solid var(--rule);
-  border-radius: 6px; font-size: 0.52em; width: 100%;
+  box-shadow: none; background: #f5f4f1; border: 1px solid var(--rule);
+  border-radius: 6px; font-size: 0.5em; width: 100%;
 }
-.reveal pre code { background: none; color: var(--body); padding: 16px 18px; }
+.reveal pre code { background: none; color: var(--body); padding: 14px 16px; }
 
-.rule { height: 1px; background: var(--rule); margin: 0 0 26px; }
+.rule { height: 1px; background: var(--rule); margin: 0 0 24px; }
 
-.cols { display: grid; gap: 34px; }
-.cols.two { grid-template-columns: 1fr 1fr; }
-.cols.wide { grid-template-columns: 1.12fr 0.88fr; }
-
-/* numbered list */
-.steps { counter-reset: s; margin: 0; padding: 0; list-style: none; }
-.reveal .steps { list-style: none; }
-.reveal .steps > li {
-  counter-increment: s; position: relative; padding-left: 30px;
-  margin: 0 0 13px; font-size: 0.68em; line-height: 1.5;
-  list-style: none; display: block;
+/* ---------- title ---------- */
+.title { padding-top: 30px; }
+.title h1 {
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-size: 3.4em; margin: 0 0 18px; letter-spacing: -0.03em;
 }
-.reveal .steps > li::before {
-  content: counter(s); position: absolute; left: 0; top: 2px;
-  font-size: 0.72em; color: var(--accent); font-weight: 600;
-  font-variant-numeric: tabular-nums;
+.title .lede { font-size: 0.82em; max-width: 620px; color: var(--body); }
+.title .meta {
+  font-size: 0.46em; color: var(--quiet); margin-top: 40px;
+  padding-top: 14px; border-top: 1px solid var(--rule); max-width: 620px;
+  letter-spacing: 0.04em;
 }
-.reveal .steps > li::marker { content: none; }
-.steps li b { color: var(--ink); font-weight: 600; }
 
-.plain { margin: 0; padding-left: 18px; }
-.plain li { margin-bottom: 10px; font-size: 0.68em; line-height: 1.5; }
+/* ---------- the three failures: a diagram, not prose ---------- */
+.fails { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; }
+.fail {
+  border: 1px solid var(--rule); border-radius: 8px; padding: 18px 18px 16px;
+  background: #fff;
+}
+.fail .icon {
+  width: 34px; height: 34px; border-radius: 8px; display: grid;
+  place-items: center; margin-bottom: 12px; font-size: 15px;
+}
+.fail:nth-child(1) .icon { background: var(--warn-2); color: var(--warn); }
+.fail:nth-child(2) .icon { background: var(--warn-2); color: var(--warn); }
+.fail:nth-child(3) .icon { background: var(--bad-2); color: var(--bad); }
+.fail h4 { margin: 0 0 6px; font-size: 0.62em; color: var(--ink); font-weight: 650; }
+.fail p { margin: 0; font-size: 0.5em; color: var(--quiet); line-height: 1.5; }
+.fail.danger { border-color: #e8c9c9; background: #fffafa; }
 
-.quote { border-left: 2px solid var(--accent); padding: 2px 0 2px 20px; margin: 0 0 18px; }
-.quote p { font-size: 0.78em; color: var(--ink); line-height: 1.5; margin: 0; }
-.quote .src {
-  font-size: 0.5em; color: var(--quiet); margin-top: 9px;
+/* ---------- pipeline ---------- */
+.pipe { display: flex; gap: 0; margin-top: 10px; }
+.pipe .step {
+  flex: 1; padding: 16px 14px; border: 1px solid var(--rule);
+  background: #fff; position: relative;
+}
+.pipe .step:first-child { border-radius: 8px 0 0 8px; }
+.pipe .step:last-child { border-radius: 0 8px 8px 0; }
+.pipe .step + .step { border-left: none; }
+.pipe .step .n {
+  font-size: 0.42em; color: var(--accent); font-weight: 700;
+  letter-spacing: 0.08em; margin-bottom: 6px;
+}
+.pipe .step .t { font-size: 0.56em; font-weight: 650; color: var(--ink); }
+.pipe .step .d { font-size: 0.44em; color: var(--quiet); margin-top: 5px; line-height: 1.45; }
+
+/* ---------- the claim anatomy: the key diagram ---------- */
+.anatomy { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 6px; }
+.anatomy .col h4 {
+  font-size: 0.46em; color: var(--quiet); font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 10px;
+}
+.claimbox {
+  border: 1px solid var(--rule); border-left: 3px solid var(--accent);
+  border-radius: 6px; padding: 14px 16px; background: #fff;
+}
+.claimbox .badges { margin-bottom: 9px; }
+.claimbox .badge {
+  display: inline-block; font-size: 0.38em; padding: 2px 8px; border-radius: 999px;
+  border: 1px solid #bfe0d6; color: var(--accent); margin-right: 6px;
+  text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600;
+}
+.claimbox .badge.grey { border-color: var(--rule); color: var(--quiet); }
+.claimbox .text { font-size: 0.54em; color: var(--ink); line-height: 1.5; }
+.claimbox .src {
+  font-size: 0.42em; color: var(--quiet); margin-top: 10px;
   font-family: "SF Mono", Consolas, monospace;
 }
-
-.evidence {
-  background: #f5f4f0; border: 1px solid var(--rule); border-radius: 5px;
-  padding: 13px 16px; font-size: 0.56em; line-height: 1.55; color: var(--body);
+.evbox {
+  border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px;
+  background: #f7f6f3;
+}
+.evbox .text { font-size: 0.5em; color: var(--body); line-height: 1.55; }
+.evbox .tag {
+  font-size: 0.38em; color: var(--quiet); text-transform: uppercase;
+  letter-spacing: 0.07em; margin-bottom: 8px; font-weight: 600;
+}
+.arrow {
+  display: grid; place-items: center; color: var(--accent); font-size: 1.1em;
 }
 
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
-.pair > div { padding: 16px 18px; border-radius: 5px; }
-.pair .before { background: var(--warn-soft); border: 1px solid #ecd9bf; }
-.pair .after { background: var(--accent-soft); border: 1px solid #cfe3dc; }
+/* ---------- reject / repair ---------- */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 6px; }
+.pair > div { padding: 16px 18px; border-radius: 8px; }
+.pair .before { background: var(--bad-2); border: 1px solid #eccfcf; }
+.pair .after { background: var(--accent-2); border: 1px solid #c6e2d9; }
 .pair .label {
-  font-size: 0.46em; letter-spacing: 0.06em; text-transform: uppercase;
-  color: var(--quiet); margin-bottom: 9px;
+  font-size: 0.4em; letter-spacing: 0.08em; text-transform: uppercase;
+  font-weight: 700; margin-bottom: 10px;
 }
-.pair .before .label { color: var(--warn); }
+.pair .before .label { color: var(--bad); }
 .pair .after .label { color: var(--accent); }
-.pair p { font-size: 0.66em; margin: 0 0 8px; color: var(--ink); }
-.pair .note { font-size: 0.5em; color: var(--quiet); margin: 0; }
+.pair .q { font-size: 0.6em; color: var(--ink); margin: 0 0 10px; line-height: 1.45; }
+.pair .why { font-size: 0.44em; color: var(--quiet); margin: 0; line-height: 1.5; }
+.pair .why code { font-size: 0.95em; }
 
-.figures {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
-  margin-top: 4px;
+/* ---------- figures ---------- */
+.figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 6px; }
+.fig {
+  border: 1px solid var(--rule); border-radius: 8px; padding: 16px 16px 14px;
+  background: #fff;
 }
-.figures > div { padding: 18px 0 0; }
-.figures .n {
-  font-size: 1.7em; color: var(--ink); font-weight: 600;
-  font-variant-numeric: tabular-nums; line-height: 1;
+.fig .n {
+  font-size: 1.55em; color: var(--ink); font-weight: 700;
+  font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: -0.03em;
 }
-.figures .k { font-size: 0.46em; color: var(--quiet); margin-top: 7px; }
+.fig .k { font-size: 0.42em; color: var(--quiet); margin-top: 8px; line-height: 1.4; }
 
-.shot {
-  border: 1px solid var(--rule); border-radius: 6px; overflow: hidden;
-  box-shadow: 0 1px 2px rgba(20,24,32,.05), 0 10px 30px rgba(20,24,32,.07);
-}
-.shot img { display: block; width: 100%; }
-
-.reveal table { font-size: 0.6em; border-collapse: collapse; width: 100%; }
+/* ---------- risk table ---------- */
+.reveal table { font-size: 0.56em; border-collapse: collapse; width: 100%; }
 .reveal table th {
-  color: var(--quiet); font-size: 0.82em; font-weight: 600;
-  border-bottom: 1px solid var(--rule); padding: 9px 12px 9px 0; text-align: left;
+  color: var(--quiet); font-size: 0.8em; font-weight: 650;
+  border-bottom: 1px solid var(--rule); padding: 8px 12px 8px 0; text-align: left;
+  text-transform: uppercase; letter-spacing: 0.06em;
 }
 .reveal table td {
   border-bottom: 1px solid var(--rule); padding: 9px 12px 9px 0;
-  color: var(--body); vertical-align: top;
+  color: var(--body); vertical-align: top; line-height: 1.45;
 }
-.reveal table td:first-child { color: var(--ink); }
+.reveal table td:first-child { color: var(--ink); font-weight: 550; }
 
-.title { padding-top: 34px; }
-.title h1 { font-size: 3.2em; margin: 0 0 20px; }
-.title .lede { max-width: 660px; }
-.title .meta {
-  font-size: 0.5em; color: var(--quiet); margin-top: 44px;
-  padding-top: 16px; border-top: 1px solid var(--rule); max-width: 660px;
+/* ---------- screenshot ---------- */
+.shot {
+  border: 1px solid var(--rule); border-radius: 8px; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(16,19,24,.04), 0 12px 32px rgba(16,19,24,.07);
 }
+.shot img { display: block; width: 100%; }
 
-/* ==================================================================
-   MOTION SYSTEM
-   Every element enters with depth + a short stagger. Nothing bounces.
-   ================================================================== */
+/* ---------- tool grid ---------- */
+.tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 6px; }
+.tool {
+  border: 1px solid var(--rule); border-radius: 6px; padding: 11px 13px;
+  background: #fff;
+}
+.tool .name {
+  font-family: "SF Mono", Consolas, monospace; font-size: 0.46em;
+  color: var(--accent); font-weight: 600;
+}
+.tool .desc { font-size: 0.4em; color: var(--quiet); margin-top: 4px; line-height: 1.4; }
+.tool.primary { border-color: #c6e2d9; background: #fbfdfc; }
 
-/* base: elements start slightly back and below */
+/* ---------- motion ---------- */
 .reveal .slides section .fragment.rise {
-  opacity: 0;
-  transform: translate3d(0, 26px, -40px);
-  filter: blur(3px);
+  opacity: 0; transform: translate3d(0, 22px, -30px); filter: blur(2px);
 }
 .reveal .slides section .fragment.rise.visible {
-  opacity: 1;
-  transform: none;
-  filter: none;
-  transition:
-    opacity .62s var(--ease-out),
-    transform .62s var(--ease-out),
-    filter .62s var(--ease-out);
+  opacity: 1; transform: none; filter: none;
+  transition: opacity .6s var(--ease), transform .6s var(--ease), filter .6s var(--ease);
 }
-
 .reveal .slides section .fragment.fade { opacity: 0; }
 .reveal .slides section .fragment.fade.visible {
-  opacity: 1; transition: opacity .55s var(--ease-out);
+  opacity: 1; transition: opacity .5s var(--ease);
 }
-
-/* a slide-in from the left, for lists */
-.reveal .slides section .fragment.slidein {
-  opacity: 0; transform: translate3d(-22px, 0, 0);
-}
-.reveal .slides section .fragment.slidein.visible {
-  opacity: 1; transform: none;
-  transition: opacity .5s var(--ease-out), transform .5s var(--ease-out);
-}
-
-/* a scale-in, for figures and screenshots */
 .reveal .slides section .fragment.scale {
-  opacity: 0; transform: scale(.965) translate3d(0, 12px, 0);
+  opacity: 0; transform: scale(.96) translate3d(0, 10px, 0);
 }
 .reveal .slides section .fragment.scale.visible {
   opacity: 1; transform: none;
-  transition: opacity .6s var(--ease-out), transform .6s var(--ease-out);
+  transition: opacity .6s var(--ease), transform .6s var(--ease);
 }
-
-/* stagger: children of a staggered container enter in sequence */
-.reveal .stagger > * { opacity: 0; transform: translate3d(0, 18px, 0); }
+.reveal .stagger > * { opacity: 0; transform: translate3d(0, 16px, 0); }
 .reveal .stagger.visible > * {
   opacity: 1; transform: none;
-  transition: opacity .55s var(--ease-out), transform .55s var(--ease-out);
+  transition: opacity .5s var(--ease), transform .5s var(--ease);
 }
-.reveal .stagger.visible > *:nth-child(1) { transition-delay: .00s; }
-.reveal .stagger.visible > *:nth-child(2) { transition-delay: .09s; }
-.reveal .stagger.visible > *:nth-child(3) { transition-delay: .18s; }
-.reveal .stagger.visible > *:nth-child(4) { transition-delay: .27s; }
-.reveal .stagger.visible > *:nth-child(5) { transition-delay: .36s; }
-.reveal .stagger.visible > *:nth-child(6) { transition-delay: .45s; }
+.reveal .stagger.visible > *:nth-child(1) { transition-delay: 0s; }
+.reveal .stagger.visible > *:nth-child(2) { transition-delay: .08s; }
+.reveal .stagger.visible > *:nth-child(3) { transition-delay: .16s; }
+.reveal .stagger.visible > *:nth-child(4) { transition-delay: .24s; }
+.reveal .stagger.visible > *:nth-child(5) { transition-delay: .32s; }
+.reveal .stagger.visible > *:nth-child(6) { transition-delay: .40s; }
 
-/* the title rule draws itself in */
-.reveal .draw-rule {
-  height: 1px; background: var(--rule); transform-origin: left center;
-  transform: scaleX(0);
-}
-.reveal .draw-rule.visible {
-  transform: scaleX(1);
-  transition: transform .9s var(--ease-out);
-}
+.reveal .draw-rule { height: 1px; background: var(--rule); transform-origin: left; transform: scaleX(0); }
+.reveal .draw-rule.visible { transform: scaleX(1); transition: transform .85s var(--ease); }
 
-/* a heading that rises on entry, independent of fragments */
-.reveal .slides section.present h2 {
-  animation: headIn .7s var(--ease-out) both;
-}
+.reveal .slides section.present h2 { animation: headIn .65s var(--ease) both; }
 @keyframes headIn {
-  from { opacity: 0; transform: translate3d(0, 16px, 0); }
-  to   { opacity: 1; transform: none; }
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: none; }
 }
 
-/* the title slide assembles itself */
 .title h1, .title .lede, .title .meta { opacity: 0; }
-.reveal .slides section.present.title h1 {
-  animation: titleIn 1s var(--ease-out) .1s both;
-}
-.reveal .slides section.present.title .lede {
-  animation: titleIn .9s var(--ease-out) .42s both;
-}
-.reveal .slides section.present.title .meta {
-  animation: titleIn .9s var(--ease-out) .72s both;
-}
+.reveal .slides section.present.title h1 { animation: titleIn .95s var(--ease) .1s both; }
+.reveal .slides section.present.title .lede { animation: titleIn .85s var(--ease) .4s both; }
+.reveal .slides section.present.title .meta { animation: titleIn .85s var(--ease) .68s both; }
 @keyframes titleIn {
-  from { opacity: 0; transform: translate3d(0, 22px, -30px); filter: blur(4px); }
-  to   { opacity: 1; transform: none; filter: none; }
+  from { opacity: 0; transform: translate3d(0, 20px, -24px); filter: blur(3px); }
+  to { opacity: 1; transform: none; filter: none; }
 }
 
-/* the accent bar on a quote grows from the top */
-.reveal .quote { position: relative; }
-.reveal .quote::before {
-  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
-  background: var(--accent); transform-origin: top center; transform: scaleY(0);
-}
-.reveal .quote.visible::before {
-  transform: scaleY(1); transition: transform .7s var(--ease-out) .1s;
-}
-
-/* figures count up visually: a subtle underline sweep */
-.reveal .figures > div { position: relative; }
-.reveal .figures > div::after {
-  content: ""; position: absolute; left: 0; top: 0; width: 34px; height: 2px;
-  background: var(--accent); transform-origin: left center; transform: scaleX(0);
-}
-.reveal .figures.visible > div::after {
-  transform: scaleX(1); transition: transform .6s var(--ease-out);
-}
-.reveal .figures.visible > div:nth-child(1)::after { transition-delay: .05s; }
-.reveal .figures.visible > div:nth-child(2)::after { transition-delay: .15s; }
-.reveal .figures.visible > div:nth-child(3)::after { transition-delay: .25s; }
-.reveal .figures.visible > div:nth-child(4)::after { transition-delay: .35s; }
-
-/* the screenshot lifts slightly as it settles */
-.reveal .shot { transform-origin: center top; }
-.reveal .shot.visible {
-  animation: shotIn .85s var(--ease-out) both;
-}
+.reveal .shot.visible { animation: shotIn .8s var(--ease) both; }
 @keyframes shotIn {
-  from { opacity: 0; transform: perspective(1200px) rotateX(4deg) translateY(24px) scale(.97); }
-  to   { opacity: 1; transform: none; }
+  from { opacity: 0; transform: perspective(1200px) rotateX(3deg) translateY(20px) scale(.975); }
+  to { opacity: 1; transform: none; }
 }
 
-/* table rows enter one at a time */
-.reveal table tbody tr { opacity: 0; transform: translate3d(0, 10px, 0); }
-.reveal table tbody tr.visible {
-  opacity: 1; transform: none;
-  transition: opacity .45s var(--ease-out), transform .45s var(--ease-out);
-}
-
-/* the paper gets a very faint vignette so it reads as a surface, not a void */
 .reveal .backgrounds { background: var(--paper); }
-.reveal .backgrounds::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse 90% 80% at 50% 45%,
-              transparent 55%, rgba(20,24,32,.035) 100%);
-}
-
 .reveal .slide-number { color: var(--quiet); font-size: 11px; }
 .reveal .progress { color: var(--accent); height: 2px; }
 .reveal .controls { color: var(--quiet); }
 
-/* respect a reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
-  .reveal .slides section .fragment,
-  .reveal .stagger > *,
-  .reveal .slides section.present h2,
+  .reveal .slides section .fragment, .reveal .stagger > *,
+  .reveal .slides section.present h2, .reveal .shot,
   .reveal .slides section.present.title h1,
   .reveal .slides section.present.title .lede,
-  .reveal .slides section.present.title .meta,
-  .reveal .shot {
+  .reveal .slides section.present.title .meta {
     animation: none !important; transition: none !important;
     opacity: 1 !important; transform: none !important; filter: none !important;
   }
@@ -314,129 +280,126 @@
   <p class="meta">SEED Hackathon 2026 &nbsp;·&nbsp; Brief 02, Multi-Agent Systems</p>
 </section>
 
-<!-- 2 -->
+<!-- 2 — three failures as a diagram -->
 <section>
-  <h2>The problem we kept running into</h2>
+  <h2>One agent, three ways to fail</h2>
   <div class="rule draw-rule fragment fade"></div>
-  <p class="lede fragment rise" style="max-width:760px">
-    Ask one agent to write something long and three things go wrong. It forgets
-    a decision it made earlier. Two sections disagree about the same number.
-    And when it does not know something, it writes a sentence that sounds
-    exactly as confident as the ones it got right.
-  </p>
-  <p class="lede fragment rise" style="max-width:760px; margin-top:22px">
-    That last one is the one that hurts, because nothing in the output marks it.
-    You cannot tell a sourced figure from an invented one by reading.
-  </p>
-</section>
-
-<!-- 3 -->
-<section>
-  <h2>So we made the team build itself</h2>
-  <div class="rule draw-rule fragment fade"></div>
-  <div class="cols wide">
-    <ol class="steps stagger fragment">
-      <li><b>A planner reads the prompt</b> and writes down the subtasks and
-        what depends on what.</li>
-      <li><b>Specialists are created for those subtasks</b> at run time. There
-        is no list of topic agents in the code.</li>
-      <li><b>Workers run at the same time</b> and can message each other
-        directly, not only through the lead.</li>
-      <li><b>Reviewers send work back</b> when a claim has nothing behind it.</li>
-      <li><b>The answer is assembled from accepted claims only.</b> Anything
-        unresolved is listed, not smoothed over.</li>
-    </ol>
-    <div class="fragment rise">
-      <p class="quiet" style="font-size:0.62em; line-height:1.6">
-        We checked this the boring way: searched the codebase for
-        <code>medical</code>, <code>travel</code> and <code>finance</code>.
-        Nothing. The roles come from the prompt.
-      </p>
+  <div class="fails stagger fragment">
+    <div class="fail">
+      <div class="icon">↺</div>
+      <h4>It forgets</h4>
+      <p>A decision from paragraph one is reversed by paragraph four.</p>
+    </div>
+    <div class="fail">
+      <div class="icon">≠</div>
+      <h4>It contradicts itself</h4>
+      <p>Two sections disagree about the same number.</p>
+    </div>
+    <div class="fail danger">
+      <div class="icon">?</div>
+      <h4>It guesses, confidently</h4>
+      <p>An invented figure reads exactly like a sourced one.</p>
     </div>
   </div>
+  <p class="quiet fragment fade" style="font-size:0.52em; margin-top:22px">
+    The third one is the dangerous one, because nothing in the output marks it.
+  </p>
 </section>
 
-<!-- 4 -->
+<!-- 3 — pipeline -->
 <section>
-  <h2>The rule the whole thing rests on</h2>
+  <h2>The team builds itself</h2>
   <div class="rule draw-rule fragment fade"></div>
-  <div class="cols two">
-    <div>
-      <p class="lede fragment rise">
-        A claim is accepted only when the evidence it points at exists and
-        actually supports it.
-      </p>
-      <ul class="plain stagger fragment" style="margin-top:18px">
-        <li>The evidence record must exist in the registry.</li>
-        <li>A quoted passage must carry the text itself.</li>
-        <li>A calculation must carry its formula and inputs.</li>
-        <li>Every number in the claim must appear in that evidence.</li>
-      </ul>
+  <div class="pipe stagger fragment">
+    <div class="step">
+      <div class="n">01</div><div class="t">Planner</div>
+      <div class="d">Prompt becomes a dependency graph</div>
     </div>
-    <div class="fragment scale">
-      <div class="evidence">
-        <p style="margin:0 0 10px; color:var(--ink); font-size:1.05em">
-          A URL on its own is never evidence.
-        </p>
-        <p style="margin:0">
-          The data model refuses to build a retrieved passage with an empty
-          excerpt, so a citation that looks valid cannot exist in the first
-          place. We put the check at the boundary rather than downstream.
-        </p>
+    <div class="step">
+      <div class="n">02</div><div class="t">Agent factory</div>
+      <div class="d">Specialists created at run time</div>
+    </div>
+    <div class="step">
+      <div class="n">03</div><div class="t">Workers</div>
+      <div class="d">Run in parallel, message each other</div>
+    </div>
+    <div class="step">
+      <div class="n">04</div><div class="t">Reviewers</div>
+      <div class="d">Reject a claim, send it back</div>
+    </div>
+    <div class="step">
+      <div class="n">05</div><div class="t">Synthesis</div>
+      <div class="d">Accepted claims only</div>
+    </div>
+  </div>
+  <p class="quiet fragment fade" style="font-size:0.5em; margin-top:20px">
+    No medical agent, no travel agent, no finance agent in the codebase. The
+    roles come from the prompt.
+  </p>
+</section>
+
+<!-- 4 — claim anatomy: the key diagram -->
+<section>
+  <h2>A claim is only accepted with its evidence</h2>
+  <div class="rule draw-rule fragment fade"></div>
+  <div class="anatomy">
+    <div class="col fragment rise">
+      <h4>The claim</h4>
+      <div class="claimbox">
+        <div class="badges">
+          <span class="badge">accepted</span>
+          <span class="badge grey">sourced fact</span>
+        </div>
+        <div class="text">
+          A Bloom filter is a space-efficient probabilistic data structure used
+          to test whether an element is a member of a set.
+        </div>
+        <div class="src">source &nbsp;en.wikipedia.org/wiki/Bloom_filter</div>
+      </div>
+    </div>
+    <div class="col fragment rise">
+      <h4>The evidence it points at</h4>
+      <div class="evbox">
+        <div class="tag">stored passage</div>
+        <div class="text">
+          In computing, a Bloom filter is a space-efficient probabilistic data
+          structure, conceived by Burton Howard Bloom in 1970, that is used to
+          test whether an element is a member of a set.
+        </div>
       </div>
     </div>
   </div>
-</section>
-
-<!-- 5 -->
-<section>
-  <h2>What that looks like in practice</h2>
-  <div class="rule draw-rule fragment fade"></div>
-  <div class="quote fragment slidein">
-    <p>
-      In computing, a Bloom filter is a space-efficient probabilistic data
-      structure, conceived by Burton Howard Bloom in 1970, that is used to test
-      whether an element is a member of a set.
-    </p>
-    <div class="src">source &nbsp;https://en.wikipedia.org/wiki/Bloom_filter</div>
-  </div>
-  <div class="evidence fragment rise">
-    In computing, a Bloom filter is a space-efficient probabilistic data
-    structure, conceived by Burton Howard Bloom in 1970, that is used to test
-    whether an element is a member of a set. False positive matches are
-    possible, but false negatives are not.
-  </div>
-  <p class="quiet fragment fade" style="font-size:0.56em; margin-top:16px">
-    The claim is not "the model said so". It is a stored passage with a locator,
-    and you can go and read it.
+  <p class="quiet fragment fade" style="font-size:0.5em; margin-top:18px">
+    A URL on its own is never evidence. The data model refuses to build a
+    passage with an empty excerpt, so a citation that looks valid cannot exist.
   </p>
 </section>
 
-<!-- 6 -->
+<!-- 5 — reject / repair -->
 <section>
   <h2>When a claim fails, only that claim goes back</h2>
   <div class="rule draw-rule fragment fade"></div>
   <div class="pair">
-    <div class="before fragment slidein">
+    <div class="before fragment rise">
       <div class="label">Rejected</div>
-      <p>"The measured improvement was <strong>47 percent</strong>."</p>
-      <p class="note"><code>untraceable_number</code> — 47 appears in none of
-        the evidence attached to it.</p>
+      <p class="q">"The measured improvement was <strong>47 percent</strong>."</p>
+      <p class="why"><code>untraceable_number</code> — 47 appears in none of the
+        evidence attached to it.</p>
     </div>
-    <div class="after fragment slidein">
+    <div class="after fragment rise">
       <div class="label">Repaired by the agent that wrote it</div>
-      <p>"The measured improvement was <strong>12 percent</strong>."</p>
-      <p class="note"><code>calc="12 = 3 / 25 * 100"</code>, with the inputs
+      <p class="q">"The measured improvement was <strong>12 percent</strong>."</p>
+      <p class="why"><code>calc="12 = 3 / 25 * 100"</code>, with the inputs
         stored.</p>
     </div>
   </div>
-  <p class="quiet fragment fade" style="font-size:0.58em; margin-top:20px">
+  <p class="quiet fragment fade" style="font-size:0.52em; margin-top:20px">
     The reviewer did not rewrite the answer. It rejected one claim and sent it
-    back to the agent responsible for it. The rest of the work survived.
+    back to the agent responsible. The rest of the work survived.
   </p>
 </section>
 
-<!-- 7 -->
+<!-- 6 — the product -->
 <section>
   <h2>This is the actual product</h2>
   <div class="rule draw-rule fragment fade"></div>
@@ -444,148 +407,131 @@
     <img src="../artifacts/shots/dashboard-claims.png"
          alt="Claims and their evidence in the run dashboard">
   </div>
-  <p class="quiet" style="font-size:0.5em; margin-top:12px">
-    Every claim, its source, and the passage it came from. Rendered from the run
-    store, not typed by hand.
+  <p class="quiet" style="font-size:0.46em; margin-top:10px">
+    Rendered from the run store, not typed by hand.
   </p>
 </section>
 
-<!-- 8 -->
+<!-- 7 — risks -->
 <section>
   <h2>What we did about the obvious risks</h2>
   <div class="rule draw-rule fragment fade"></div>
   <table>
-    <thead><tr><th style="width:30%">Risk</th><th>What we did</th></tr></thead>
+    <thead><tr><th style="width:32%">Risk</th><th>What we did</th></tr></thead>
     <tbody>
       <tr class="fragment fade"><td>An agent runs a shell command</td>
-        <td>There is no shell tool. The tool list is fixed and typed.</td></tr>
+        <td>No shell tool exists. The tool list is fixed and typed.</td></tr>
       <tr class="fragment fade"><td>A calculator expression escapes</td>
         <td>AST walk with an operator allowlist. Imports, attribute access and
-            lambdas are rejected.</td></tr>
+            lambdas rejected.</td></tr>
       <tr class="fragment fade"><td>A page tells the agent to ignore its task</td>
-        <td>Retrieved text is scanned, passed to the model as data, and the
-            attempt is counted in the run metrics.</td></tr>
+        <td>Retrieved text is scanned, passed as data, and the attempt is
+            counted.</td></tr>
       <tr class="fragment fade"><td>A run never ends</td>
-        <td>Workers, review rounds, messages, wall clock and model calls are all
-            capped. Hitting a cap is reported, not hidden.</td></tr>
+        <td>Workers, rounds, messages, wall clock and model calls all capped.</td></tr>
       <tr class="fragment fade"><td>The model invents a citation</td>
-        <td>Any marker beyond the accepted-claim count is stripped before the
-            answer is returned.</td></tr>
+        <td>Markers beyond the accepted-claim count are stripped.</td></tr>
     </tbody>
   </table>
 </section>
 
-<!-- 9 -->
+<!-- 8 — the comparison -->
 <section>
-  <h2>The question the brief actually asks</h2>
+  <h2>Does the team beat one agent?</h2>
   <div class="rule draw-rule fragment fade"></div>
-  <p class="lede fragment rise" style="max-width:720px">
-    On the same prompt and the same model, does the team beat one agent working
-    alone?
+  <p class="fragment rise" style="font-size:0.72em; color:var(--ink); max-width:700px">
+    Same prompt, same model, same tools. Two answers relabelled A and B, with
+    the mapping in a separate key file.
   </p>
-  <div class="cols two" style="margin-top:24px">
-    <div>
-      <p style="font-size:0.66em; color:var(--ink); margin-bottom:10px">
-        How we answer it
-      </p>
-      <ul class="plain stagger fragment">
-        <li>Same prompt, same model profile, same tools, same limits.</li>
-        <li>Two answers relabelled A and B. The mapping goes in a separate key
-            file.</li>
-        <li>Four weighted dimensions: correctness, completeness, support,
-            calibration.</li>
-      </ul>
-    </div>
-    <div class="fragment scale">
-      <div class="evidence">
-        <p style="margin:0 0 8px; color:var(--ink); font-size:1.05em">
-          We publish the numbers either way.
-        </p>
-        <p style="margin:0">
-          Cost is reported including when the team used more calls than the
-          baseline. A comparison that only appears when it flatters us is not a
-          comparison.
-        </p>
-      </div>
-    </div>
+  <div class="figures stagger fragment" style="margin-top:22px">
+    <div class="fig"><div class="n">4</div><div class="k">weighted dimensions</div></div>
+    <div class="fig"><div class="n">A/B</div><div class="k">blind labels</div></div>
+    <div class="fig"><div class="n">1</div><div class="k">key file, sealed</div></div>
+    <div class="fig"><div class="n">±0</div><div class="k">cost hidden</div></div>
   </div>
+  <p class="quiet fragment fade" style="font-size:0.5em; margin-top:20px">
+    Correctness, completeness, support, calibration. Cost is reported either
+    way, including when the team used more calls.
+  </p>
 </section>
 
-<!-- 10 -->
+<!-- 9 — numbers -->
 <section>
   <h2>Measured, not estimated</h2>
   <div class="rule draw-rule fragment fade"></div>
   <div class="figures stagger fragment">
-    <div><div class="n">18</div><div class="k">MCP tools</div></div>
-    <div><div class="n">129</div><div class="k">tests passing</div></div>
-    <div><div class="n">4,404</div><div class="k">lines of source</div></div>
-    <div><div class="n">21</div><div class="k">modules</div></div>
+    <div class="fig"><div class="n">18</div><div class="k">MCP tools</div></div>
+    <div class="fig"><div class="n">129</div><div class="k">tests passing</div></div>
+    <div class="fig"><div class="n">4,404</div><div class="k">lines of source</div></div>
+    <div class="fig"><div class="n">21</div><div class="k">modules</div></div>
   </div>
-  <div class="figures stagger fragment" style="margin-top:26px">
-    <div><div class="n">2</div><div class="k">agents for one prompt</div></div>
-    <div><div class="n">2 / 2</div><div class="k">claims accepted</div></div>
-    <div><div class="n">2</div><div class="k">evidence records</div></div>
-    <div><div class="n">2.1s</div><div class="k">wall clock</div></div>
+  <div class="figures stagger fragment" style="margin-top:14px">
+    <div class="fig"><div class="n">2</div><div class="k">agents for one prompt</div></div>
+    <div class="fig"><div class="n">2/2</div><div class="k">claims accepted</div></div>
+    <div class="fig"><div class="n">2</div><div class="k">evidence records</div></div>
+    <div class="fig"><div class="n">2.1s</div><div class="k">wall clock</div></div>
   </div>
-  <p class="quiet" style="font-size:0.5em; margin-top:22px">
+  <p class="quiet" style="font-size:0.46em; margin-top:18px">
     From a live run on the keyless profile, which answers from real retrieved
     sources with no model key.
   </p>
 </section>
 
-<!-- 11 -->
+<!-- 10 — tools -->
 <section>
   <h2>How a judge reaches it</h2>
   <div class="rule draw-rule fragment fade"></div>
-  <p class="lede fragment rise" style="max-width:700px">
+  <p class="fragment rise" style="font-size:0.62em; color:var(--ink)">
     One public endpoint. No login, no key, no token.
   </p>
-  <pre class="fragment rise"><code>{
-  "mcpServers": {
-    "chain-of-command": {
-      "type": "streamable-http",
-      "url": "https://chain-of-command.onrender.com/mcp"
-    }
-  }
-}</code></pre>
-  <div class="cols two" style="margin-top:20px">
-    <div class="fragment rise">
-      <p style="font-size:0.6em; color:var(--ink); margin-bottom:8px">
-        The five tools the brief names
-      </p>
-      <p class="quiet" style="font-size:0.56em; line-height:1.9">
-        <code>run_task</code> <code>get_task_status</code>
-        <code>get_task_result</code> <code>get_task_trace</code>
-        <code>run_single_agent</code>
-      </p>
-    </div>
-    <div class="fragment rise">
-      <p style="font-size:0.6em; color:var(--ink); margin-bottom:8px">
-        And the ones around them
-      </p>
-      <p class="quiet" style="font-size:0.56em; line-height:1.9">
-        <code>get_task_evidence</code> <code>compare_with_baseline</code>
-        <code>reset_demo_data</code> <code>health</code> <code>list_tasks</code>
-      </p>
-    </div>
+  <div class="tools stagger fragment" style="margin-top:16px">
+    <div class="tool primary"><div class="name">run_task</div>
+      <div class="desc">Hand the team one task</div></div>
+    <div class="tool primary"><div class="name">get_task_status</div>
+      <div class="desc">Poll until it finishes</div></div>
+    <div class="tool primary"><div class="name">get_task_result</div>
+      <div class="desc">Answer, claims, metrics</div></div>
+    <div class="tool primary"><div class="name">get_task_trace</div>
+      <div class="desc">Which agent did what</div></div>
+    <div class="tool primary"><div class="name">run_single_agent</div>
+      <div class="desc">The baseline to compare</div></div>
+    <div class="tool"><div class="name">get_task_evidence</div>
+      <div class="desc">Evidence behind a claim</div></div>
+    <div class="tool"><div class="name">compare_with_baseline</div>
+      <div class="desc">Paired comparison</div></div>
+    <div class="tool"><div class="name">reset_demo_data</div>
+      <div class="desc">Start fresh between tests</div></div>
+    <div class="tool"><div class="name">health</div>
+      <div class="desc">Liveness check</div></div>
   </div>
+  <p class="quiet fragment fade" style="font-size:0.44em; margin-top:14px">
+    The five highlighted are the ones the brief names.
+  </p>
 </section>
 
-<!-- 12 -->
+<!-- 11 — close -->
 <section>
   <h2>What we would fix next</h2>
   <div class="rule draw-rule fragment fade"></div>
-  <ul class="plain stagger fragment" style="max-width:820px">
-    <li>The keyless profile answers from retrieved sources, not a language
-      model. It is honest about what it could not find, but it will not match a
-      frontier model on open-ended reasoning.</li>
-    <li>Contradiction detection is conservative: a shared subject plus a
-      disagreeing number. Real entailment is the next step.</li>
-    <li>The run store is SQLite. The interface is narrow enough to swap for
-      Postgres, but that swap is not written.</li>
-    <li>The grading harness exists. The human scores are the missing input.</li>
-  </ul>
-  <p class="lede fragment rise" style="margin-top:26px; max-width:760px">
+  <div class="fails stagger fragment">
+    <div class="fail">
+      <div class="icon">◐</div>
+      <h4>Keyless is not a model</h4>
+      <p>It answers from retrieved sources and says when it found nothing. It
+         will not match a frontier model on open reasoning.</p>
+    </div>
+    <div class="fail">
+      <div class="icon">≈</div>
+      <h4>Contradiction is shallow</h4>
+      <p>Shared subject plus a disagreeing number. Real entailment is next.</p>
+    </div>
+    <div class="fail">
+      <div class="icon">▤</div>
+      <h4>Grading needs a human</h4>
+      <p>The harness exists. The scores are the missing input.</p>
+    </div>
+  </div>
+  <p class="fragment rise" style="font-size:0.78em; color:var(--ink); margin-top:26px; max-width:720px">
     A team of agents is worth its cost only when its work can be checked.
   </p>
 </section>
@@ -596,42 +542,24 @@
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
 <script>
 Reveal.initialize({
-  hash: true,
-  slideNumber: 'c/t',
-  transition: 'slide',
-  transitionSpeed: 'default',
-  backgroundTransition: 'fade',
-  controls: true,
-  progress: true,
-  center: false,
-  width: 1280,
-  height: 720,
-  margin: 0.07
+  hash: true, slideNumber: 'c/t', transition: 'slide',
+  transitionSpeed: 'default', backgroundTransition: 'fade',
+  controls: true, progress: true, center: false,
+  width: 1280, height: 720, margin: 0.07
 });
 
-// Vary the transition so the deck does not feel mechanical. Reveal reads
-// data-transition on the incoming section.
-const transitions = ['fade', 'slide', 'convex', 'slide', 'fade', 'slide',
-                     'zoom', 'slide', 'fade', 'slide', 'convex', 'fade'];
+const transitions = ['fade','slide','convex','slide','fade','zoom',
+                     'slide','fade','slide','convex','fade'];
 document.querySelectorAll('.slides > section').forEach((s, i) => {
   s.setAttribute('data-transition', transitions[i % transitions.length]);
 });
 
-// A staggered container needs its own `visible` class, which Reveal only adds
-// to fragments. Mirror it so the children can stagger.
-Reveal.on('fragmentshown', (e) => {
-  if (e.fragment.classList.contains('stagger')) {
-    e.fragment.classList.add('visible');
-  }
+Reveal.on('fragmentshown', e => {
+  if (e.fragment.classList.contains('stagger')) e.fragment.classList.add('visible');
 });
-Reveal.on('fragmenthidden', (e) => {
-  if (e.fragment.classList.contains('stagger')) {
-    e.fragment.classList.remove('visible');
-  }
+Reveal.on('fragmenthidden', e => {
+  if (e.fragment.classList.contains('stagger')) e.fragment.classList.remove('visible');
 });
-
-// On slide entry, reveal any stagger container that has no fragment class,
-// so a slide with a plain stagger still animates.
 Reveal.on('slidechanged', () => {
   document.querySelectorAll('.slides section.present .stagger:not(.fragment)')
     .forEach(el => el.classList.add('visible'));
