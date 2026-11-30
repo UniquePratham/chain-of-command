@@ -1,0 +1,15 @@
+{
+  "keyless": {
+    "provider": "keyless",
+    "model": "tool-grounded (no model key required)",
+    "max_calls": 10
+  },
+  "replay": {
+    "provider": "replay",
+    "model": "recorded"
+  },
+  "mock": {
+    "provider": "mock",
+    "model": "deterministic-mock"
+  }
+}

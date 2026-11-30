@@ -82,9 +82,27 @@ def _parse_profiles(raw: str) -> dict[str, ModelProfile]:
 
 
 def load_profiles() -> dict[str, ModelProfile]:
-    """All configured profiles, always including the keyless mock."""
-    profiles: dict[str, ModelProfile] = {"mock": MOCK_PROFILE}
+    """All configured profiles, always including the keyless and mock defaults.
+
+    Profiles come from COC_PROFILES (inline JSON) or COC_PROFILES_FILE (a path).
+    The file form exists because Docker's ENV parsing strips the quotes out of
+    an inline JSON value, which silently breaks every profile.
+    """
+    profiles: dict[str, ModelProfile] = {
+        "mock": MOCK_PROFILE,
+        "keyless": ModelProfile(
+            name="keyless",
+            provider="keyless",
+            model="tool-grounded (no model key required)",
+        ),
+    }
+
     raw = os.environ.get("COC_PROFILES", "").strip()
+    if not raw:
+        path = os.environ.get("COC_PROFILES_FILE", "").strip()
+        if path and os.path.isfile(path):
+            raw = open(path, encoding="utf-8").read()
+
     if raw:
         profiles.update(_parse_profiles(raw))
     return profiles
