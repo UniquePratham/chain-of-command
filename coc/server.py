@@ -50,6 +50,17 @@ def build_server(store: RunStore | None = None) -> MCPServer:
     run_store = store or RunStore(os.environ.get("COC_DB", ":memory:"))
     tasks: dict[str, asyncio.Task] = {}
 
+    # A serverless host freezes the process the moment a response is returned,
+    # so a background task started with `create_task` is killed before it
+    # finishes. When `COC_INLINE_RUNS` is on, the run is awaited inside the
+    # request instead, which is the only way it survives on such a host.
+    inline_runs = os.environ.get("COC_INLINE_RUNS", "0").strip().lower() in {
+        "1",
+        "true",
+        "yes",
+        "on",
+    }
+
     async def _start_run(
         prompt: str,
         profile: str,
@@ -86,6 +97,17 @@ def build_server(store: RunStore | None = None) -> MCPServer:
                     provider, prompt, run_id, model_profile=profile_obj.name
                 )
                 run_store.save_baseline(run_id, baseline)
+
+        if inline_runs:
+            await _work()
+            return {
+                "task_id": run_id,
+                "run_id": run_id,
+                "status": RunStatus.COMPLETED.value,
+                "profile": profile_obj.name,
+                "model": profile_obj.model,
+                "next": f"get_task_result('{run_id}')",
+            }
 
         task = asyncio.create_task(_work())
         tasks[run_id] = task

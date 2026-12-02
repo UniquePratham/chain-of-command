@@ -256,3 +256,18 @@ async def test_cancel_unknown_task_is_harmless(server_and_store):
     server, _ = server_and_store
     payload = await call(server, "cancel_task", task_id="run_missing")
     assert payload["cancelled"] is False
+
+
+async def test_inline_runs_complete_before_returning(monkeypatch):
+    """A serverless host freezes the process after the response, so the run must
+    finish inside the request rather than in a background task."""
+    monkeypatch.setenv("COC_INLINE_RUNS", "1")
+    store = RunStore(":memory:")
+    server = build_server(store)
+
+    started = await call(server, "run_task", prompt="Explain how a write-ahead log works.")
+    assert started["status"] == "completed"
+
+    result = await call(server, "get_task_result", task_id=started["task_id"])
+    assert result["status"] == "completed"
+    assert result["answer"].strip()

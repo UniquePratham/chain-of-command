@@ -19,11 +19,45 @@ import os
 from starlette.responses import JSONResponse
 from starlette.routing import Route
 
+from mcp.server.transport_security import TransportSecuritySettings
+
 from .dotenv import load_dotenv
 from .server import build_server
 from .store import RunStore
 
 load_dotenv(".env")
+
+
+def _truthy(name: str, default: str = "0") -> bool:
+    return os.environ.get(name, default).strip().lower() in {"1", "true", "yes", "on"}
+
+
+def _transport_security() -> TransportSecuritySettings | None:
+    """Allow the deployed host through the SDK's DNS-rebinding guard.
+
+    The SDK enables rebinding protection whenever `host` is a loopback address,
+    and then rejects any other Host header with 421. That default is right for a
+    laptop and fatal for a public deployment, so a host allowlist is read from
+    the environment. With no allowlist and a non-loopback `host`, the SDK leaves
+    protection off.
+    """
+    allowed = [
+        h.strip()
+        for h in os.environ.get("COC_ALLOWED_HOSTS", "").split(",")
+        if h.strip()
+    ]
+    if not allowed:
+        return None
+    origins = [
+        o.strip()
+        for o in os.environ.get("COC_ALLOWED_ORIGINS", "").split(",")
+        if o.strip()
+    ]
+    return TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=allowed,
+        allowed_origins=origins,
+    )
 
 # A file-backed store survives a restart, which matters when a judge polls a
 # task across a redeploy. Falls back to memory if the path is not writable.
@@ -37,7 +71,16 @@ _server = build_server(_store)
 
 # The MCP SDK builds a Starlette app for the Streamable HTTP transport. Its
 # default path is `/mcp`, which is what the submission rules expect.
-app = _server.streamable_http_app()
+#
+# `stateless_http` matters on a serverless host: there is no process to hold a
+# session between requests, so each POST must stand alone. It is also the safer
+# default for a judge who opens the endpoint from a fresh client.
+app = _server.streamable_http_app(
+    stateless_http=_truthy("COC_STATELESS_HTTP", "1"),
+    json_response=_truthy("COC_JSON_RESPONSE", "0"),
+    transport_security=_transport_security(),
+    host=os.environ.get("COC_BIND_HOST", "0.0.0.0"),
+)
 
 
 async def _root(request):  # noqa: ANN001, ANN201

@@ -1,0 +1,88 @@
+"""Tests for the public HTTP entry point.
+
+The submission rules require a public endpoint with no key. Two things can
+silently break that: the SDK's DNS-rebinding guard rejecting a real Host header,
+and session state that a serverless host cannot keep between requests.
+"""
+
+from __future__ import annotations
+
+import importlib
+
+import pytest
+from starlette.testclient import TestClient
+
+INITIALIZE = {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "initialize",
+    "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {"name": "pytest", "version": "1"},
+    },
+}
+HEADERS = {
+    "Accept": "application/json, text/event-stream",
+    "Content-Type": "application/json",
+}
+
+
+def _app(monkeypatch, **env):
+    for key, value in env.items():
+        monkeypatch.setenv(key, value)
+    import coc.http_app as http_app
+
+    return importlib.reload(http_app).app
+
+
+def test_public_host_is_accepted(monkeypatch):
+    """A deployed host must not be rejected by the loopback-only default."""
+    app = _app(monkeypatch, COC_ALLOWED_HOSTS="")
+    with TestClient(app) as client:
+        response = client.post(
+            "/mcp", json=INITIALIZE, headers={**HEADERS, "Host": "chain-of-command.vercel.app"}
+        )
+    assert response.status_code == 200, response.text
+
+
+def test_allowlist_rejects_unknown_host(monkeypatch):
+    """Turning protection on must still block a host that is not listed."""
+    app = _app(monkeypatch, COC_ALLOWED_HOSTS="chain-of-command.vercel.app")
+    with TestClient(app) as client:
+        allowed = client.post(
+            "/mcp", json=INITIALIZE, headers={**HEADERS, "Host": "chain-of-command.vercel.app"}
+        )
+        blocked = client.post(
+            "/mcp", json=INITIALIZE, headers={**HEADERS, "Host": "evil.example.com"}
+        )
+    assert allowed.status_code == 200, allowed.text
+    assert blocked.status_code == 421
+
+
+def test_stateless_mode_serves_a_second_request(monkeypatch):
+    """A serverless host has no process to hold a session, so each POST stands alone."""
+    app = _app(monkeypatch, COC_STATELESS_HTTP="1", COC_ALLOWED_HOSTS="")
+    with TestClient(app) as client:
+        first = client.post("/mcp", json=INITIALIZE, headers=HEADERS)
+        second = client.post(
+            "/mcp",
+            json={"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}},
+            headers=HEADERS,
+        )
+    assert first.status_code == 200, first.text
+    assert second.status_code == 200, second.text
+    assert "run_task" in second.text
+
+
+def test_health_and_root_do_not_need_mcp(monkeypatch):
+    """A host health check must pass without speaking the MCP protocol."""
+    app = _app(monkeypatch, COC_ALLOWED_HOSTS="")
+    with TestClient(app) as client:
+        health = client.get("/healthz")
+        root = client.get("/")
+    assert health.status_code == 200
+    assert health.json() == {"ok": True}
+    assert root.status_code == 200
+    assert root.json()["mcp_endpoint"] == "/mcp"
+    assert root.json()["auth"] == "none"

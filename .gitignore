@@ -10,3 +10,4 @@ venv/
 artifacts/dashboard/
 .DS_Store
 Thumbs.db
+.vercel
