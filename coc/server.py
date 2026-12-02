@@ -253,11 +253,26 @@ def build_server(store: RunStore | None = None) -> MCPServer:
             )
             entry["revisions"] += claim.revision
 
+        # Start from the team that was actually created, so a run whose claims
+        # were all rejected still shows who did the work and what they owned.
+        agents: list[dict] = []
+        for spec in result.agents:
+            entry = by_agent.pop(spec.agent_id, None) or {
+                "agent_id": spec.agent_id,
+                "claims": [],
+                "revisions": 0,
+            }
+            entry["role"] = spec.role
+            entry["capability"] = spec.capability
+            entry["task_id"] = spec.task_id
+            agents.append(entry)
+        agents.extend(by_agent.values())
+
         return {
             "task_id": result.run_id,
             "prompt": result.prompt,
             "profile": result.model_profile,
-            "agents": list(by_agent.values()),
+            "agents": agents,
             "reviews": [
                 {
                     "round": r.round,

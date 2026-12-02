@@ -17,23 +17,32 @@ wrote it.
 
 ## Public MCP endpoint
 
+**Live:** `https://chain-of-command-sandy.vercel.app/mcp`
+
 The endpoint the judges connect to needs **no login, no key and no token**. The
 default profile is `keyless`, which answers arbitrary prompts from real retrieved
 sources.
 
-The image is published, so you can run it without building:
+```bash
+# what a judge does
+curl -s https://chain-of-command-sandy.vercel.app/healthz
+# {"ok":true}
+```
+
+The image is also published, so you can run it without building:
 
 ```bash
 docker run -p 8080:8080 -e PORT=8080 uniquepratham/chain-of-command:latest
 ```
 
-Then the endpoint is `http://localhost:8080/mcp`. For public hosting see
+Then the endpoint is `http://localhost:8080/mcp`. For other hosts see
 [docs/DEPLOY.md](docs/DEPLOY.md) — Render, Fly, Docker or Vercel, all configured.
 
 Verify a deployed endpoint the way a judge will:
 
 ```bash
-python scripts/validate_submission.py https://your-url/mcp
+python scripts/validate_submission.py https://chain-of-command-sandy.vercel.app
+# 47/47 checks passed
 ```
 
 ## What it does

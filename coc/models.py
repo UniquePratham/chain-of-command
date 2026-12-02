@@ -269,6 +269,9 @@ class RunResult(BaseModel):
     claims: list[Claim] = Field(default_factory=list)
     evidence: list[Evidence] = Field(default_factory=list)
     reviews: list[Review] = Field(default_factory=list)
+    # The team that was actually created. Kept separately from `claims` so a
+    # trace still shows who did the work when no claim survives review.
+    agents: list[AgentSpec] = Field(default_factory=list)
     metrics: RunMetrics = Field(default_factory=RunMetrics)
     model_profile: str = ""
     error: str = ""

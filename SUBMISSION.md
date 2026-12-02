@@ -15,6 +15,8 @@ python scripts/validate_submission.py
 
 | What | Where |
 |---|---|
+| **MCP endpoint** (public, no key) | https://chain-of-command-sandy.vercel.app/mcp |
+| **Service info** | https://chain-of-command-sandy.vercel.app |
 | **GitHub repo** (private) | https://github.com/UniquePratham/chain-of-command |
 | **Docker image** (public) | `docker pull uniquepratham/chain-of-command:latest` |
 | **Slides** | `artifacts/slides/chain-of-command-deck.pdf` |
@@ -24,27 +26,33 @@ python scripts/validate_submission.py
 
 ## 1. A working MCP endpoint — publicly hosted, no login, no key
 
-**Status: built, containerised, published. One deploy click remains.**
+**Status: deployed and verified live.**
 
-The server is ready and verified. It answers on `/mcp` over Streamable HTTP and
-needs no credential.
+- **Endpoint:** `https://chain-of-command-sandy.vercel.app/mcp`
+- **Transport:** Streamable HTTP, stateless, no credential of any kind.
+- **Verified live:** `python scripts/validate_submission.py https://chain-of-command-sandy.vercel.app`
+  → **47/47 checks passed**, including a full task run through the official MCP
+  client from outside the host network.
+- **Default profile:** `keyless` — answers arbitrary prompts from real retrieved
+  sources with no model key.
 
-- Verified locally: 47/47 checks pass against the published Docker image.
-- Verified with the official MCP client over HTTP: 18 tools, task runs, result,
-  trace and baseline all return.
+Three defects had to be fixed before a public host worked, all of which pass
+locally and fail only when deployed:
 
-**What remains:** a host. The image is public, so any of these takes minutes:
+1. The MCP SDK enables DNS-rebinding protection whenever `host` is loopback and
+   then rejects every other `Host` header with **421**. Hosts now come from
+   `COC_ALLOWED_HOSTS`.
+2. A serverless host freezes the process after the response, so a run started
+   with `create_task` never finishes. `COC_INLINE_RUNS=1` awaits it inside the
+   request.
+3. `stateless_http` is now the default, because there is no process to hold a
+   session between requests.
+
+Redeploy or move host with:
 
 ```bash
-# Render: New > Blueprint > pick the repo (reads render.yaml)
-# Fly:    fly launch --no-deploy --copy-config && fly deploy
-# Any VPS: docker run -p 8080:8080 -e PORT=8080 uniquepratham/chain-of-command
-```
-
-Then confirm from a different network:
-
-```bash
-python scripts/validate_submission.py https://your-url/mcp
+npx vercel deploy --prod --yes          # current host
+docker run -p 8080:8080 uniquepratham/chain-of-command:latest   # any VPS
 ```
 
 **The endpoint you send must end in `/mcp`.**
@@ -99,9 +107,9 @@ Bring the build to the call. `docs/demo-script.md` is written for exactly that.
 - [x] Endpoint code is public, containerised and verified
 - [x] Docker image published and pullable
 - [x] Slides and demo video finished
-- [x] Repo pushed, private, 13 commits, no secrets
-- [ ] Endpoint deployed to a public https host
-- [ ] `python scripts/validate_submission.py https://your-url/mcp` passes 47/47
+- [x] Repo pushed, private, 17 commits, no secrets
+- [x] Endpoint deployed to a public https host
+- [x] `python scripts/validate_submission.py https://chain-of-command-sandy.vercel.app` passes 47/47
 - [ ] Collaborator invited in the GitHub web UI
 - [ ] Mentor call booked **and attended**
 

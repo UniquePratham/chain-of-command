@@ -204,6 +204,7 @@ class TeamRuntime:
             result.status = RunStatus.EXECUTING
 
             specs = self._create_team(graph, metrics)
+            result.agents = list(specs)
             for spec in specs:
                 bus.register(spec.agent_id)
             lead_id = "lead"

@@ -191,15 +191,22 @@ class KeylessProvider:
         # Try the full subject first, then a keyword-reduced form. A long
         # natural-language phrase often returns nothing from an encyclopedic
         # lookup, while its head terms return the right article.
+        #
+        # Relevance is judged against the query that actually retrieved the
+        # result, not the full subject. A compound subject like "Bloom filters
+        # and cuckoo filters for a cache layer" shares too few words with a
+        # correct article about Bloom filters, so checking the subject rejects
+        # the right source. Every variant is derived from the subject, and the
+        # loop runs most-specific-first, so the narrowest query that works wins.
         for query in _query_variants(subject):
             overview = await self.toolbox.call("lookup", query=query)
-            if overview.ok and overview.excerpt and _is_relevant(subject, overview.excerpt):
+            if overview.ok and overview.excerpt and _is_relevant(query, overview.excerpt):
                 lines.append(_claim_from(overview, subject))
                 break
 
         for query in _query_variants(subject):
             papers = await self.toolbox.call("search_papers", query=query, limit=2)
-            if papers.ok and papers.excerpt and _is_relevant(subject, papers.excerpt):
+            if papers.ok and papers.excerpt and _is_relevant(query, papers.excerpt):
                 lines.append(_claim_from(papers, subject))
                 break
 
