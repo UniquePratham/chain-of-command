@@ -164,6 +164,11 @@ class ToolBox:
             names += ["lookup", "search_papers", "fetch_url"]
         return names
 
+    @property
+    def calls_made(self) -> int:
+        """Network calls actually spent, so a run can report its tool usage."""
+        return self._calls
+
     async def call(self, name: str, **kwargs) -> ToolResult:
         handler: Callable[..., Any] | None = {
             "calculator": self._calculator,

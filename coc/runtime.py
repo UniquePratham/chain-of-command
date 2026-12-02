@@ -234,6 +234,11 @@ class TeamRuntime:
             metrics.claims_accepted = len(claim_reg.by_status(ClaimStatus.ACCEPTED))
             metrics.claims_unresolved = len(claim_reg.by_status(ClaimStatus.UNRESOLVED))
             metrics.messages_sent = len(bus.history)
+            # The keyless provider retrieves through its own toolbox, so the
+            # worker loop never sees those calls. Report what was actually spent.
+            provider_toolbox = getattr(self.provider, "toolbox", None)
+            if provider_toolbox is not None:
+                metrics.tool_calls += provider_toolbox.calls_made
 
         return result
 
