@@ -309,11 +309,31 @@ async def check_live_endpoint(url: str) -> None:
                 b = json.loads(base.content[0].text)
                 check("single agent works over the public endpoint", bool(b.get("answer")))
     except Exception as exc:  # noqa: BLE001 - reported, not swallowed
-        check("endpoint reachable", False, f"{type(exc).__name__}: {str(exc)[:160]}")
+        check("endpoint reachable", False, _describe(exc))
+
+
+def _describe(exc: BaseException) -> str:
+    """Flatten an ExceptionGroup so the real cause is visible.
+
+    The MCP client runs inside a TaskGroup, so any failure arrives wrapped and
+    the outer message says nothing useful.
+    """
+    parts: list[str] = []
+    stack: list[BaseException] = [exc]
+    while stack:
+        current = stack.pop(0)
+        parts.append(f"{type(current).__name__}: {str(current)[:160]}")
+        stack.extend(getattr(current, "exceptions", []) or [])
+        if current.__cause__ is not None:
+            stack.append(current.__cause__)
+    return " <- ".join(parts[:4])
 
 
 def main() -> int:
-    url = sys.argv[1] if len(sys.argv) > 1 else ""
+    args = [a for a in sys.argv[1:] if not a.startswith("-")]
+    url = args[0] if args else ""
+    if url and not url.rstrip("/").endswith("/mcp"):
+        url = url.rstrip("/") + "/mcp"
 
     print("SEED Hackathon 2026 -- submission validation")
     print(f"project: {ROOT}")
