@@ -24,8 +24,14 @@ default profile is `keyless`, which answers arbitrary prompts from real retrieve
 sources.
 
 ```bash
-# what a judge does
+# what a judge does (macOS / Linux / Git Bash)
 curl -s https://chain-of-command-sandy.vercel.app/healthz
+# {"ok":true}
+```
+
+```powershell
+# Windows PowerShell: `curl` is an alias for Invoke-WebRequest, so use curl.exe
+curl.exe -s https://chain-of-command-sandy.vercel.app/healthz
 # {"ok":true}
 ```
 

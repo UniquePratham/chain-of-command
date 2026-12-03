@@ -24,6 +24,7 @@ from mcp.server.transport_security import TransportSecuritySettings
 from .dotenv import load_dotenv
 from .server import build_server
 from .store import RunStore
+from .web import api_health, api_run, page
 
 load_dotenv(".env")
 
@@ -92,6 +93,8 @@ async def _root(request):  # noqa: ANN001, ANN201
             "transport": "streamable-http",
             "auth": "none",
             "default_profile": os.environ.get("COC_PROFILE", "keyless"),
+            "demo": "/",
+            "config": "/mcp-config.json",
         }
     )
 
@@ -100,7 +103,33 @@ async def _healthz(request):  # noqa: ANN001, ANN201
     return JSONResponse({"ok": True})
 
 
+async def _config(request):  # noqa: ANN001, ANN201
+    """Serve the MCP config a client needs, built from the request's own host.
+
+    A judge should not have to edit a URL by hand. The file is generated from
+    the host that served it, so it is correct wherever this is deployed.
+    """
+    host = request.headers.get("host", "localhost")
+    scheme = request.headers.get("x-forwarded-proto", request.url.scheme)
+    return JSONResponse(
+        {
+            "mcpServers": {
+                "chain-of-command": {
+                    "type": "http",
+                    "url": f"{scheme}://{host}/mcp",
+                }
+            }
+        }
+    )
+
+
+# The demo page runs the same runtime as the MCP tools, so the two cannot drift.
+app.state.coc_store = _store
+
 # Insert the plain routes ahead of the MCP mount so a host health check passes
 # without speaking MCP.
 app.router.routes.insert(0, Route("/healthz", _healthz, methods=["GET"]))
-app.router.routes.insert(0, Route("/", _root, methods=["GET"]))
+app.router.routes.insert(0, Route("/mcp-config.json", _config, methods=["GET"]))
+app.router.routes.insert(0, Route("/api/run", api_run, methods=["POST"]))
+app.router.routes.insert(0, Route("/api/health", api_health, methods=["GET"]))
+app.router.routes.insert(0, Route("/", page, methods=["GET"]))

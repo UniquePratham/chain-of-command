@@ -238,7 +238,14 @@ Do this 15 minutes before you present.
 
 **Verify the endpoint yourself right now:**
 
+```powershell
+# Windows PowerShell — use curl.exe, not curl
+curl.exe -s https://chain-of-command-sandy.vercel.app/healthz
+# {"ok":true}
+```
+
 ```bash
+# macOS / Linux
 curl -s https://chain-of-command-sandy.vercel.app/healthz
 # {"ok":true}
 ```

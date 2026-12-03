@@ -83,6 +83,47 @@ def test_health_and_root_do_not_need_mcp(monkeypatch):
         root = client.get("/")
     assert health.status_code == 200
     assert health.json() == {"ok": True}
+    # `/` is the demo page now, not a JSON blob. The service facts live on
+    # /mcp-config.json and /healthz.
     assert root.status_code == 200
-    assert root.json()["mcp_endpoint"] == "/mcp"
-    assert root.json()["auth"] == "none"
+    assert "text/html" in root.headers["content-type"]
+
+
+def test_demo_page_is_served(monkeypatch):
+    """A judge who opens the URL must get something usable, not JSON."""
+    app = _app(monkeypatch, COC_ALLOWED_HOSTS="")
+    with TestClient(app) as client:
+        response = client.get("/")
+    assert response.status_code == 200
+    assert "Chain of Command" in response.text
+    assert "/api/run" in response.text
+
+
+def test_config_is_generated_from_the_request_host(monkeypatch):
+    """The config a judge downloads must point at the host that served it."""
+    app = _app(monkeypatch, COC_ALLOWED_HOSTS="")
+    with TestClient(app) as client:
+        response = client.get("/mcp-config.json", headers={"Host": "example.test"})
+    assert response.status_code == 200
+    url = response.json()["mcpServers"]["chain-of-command"]["url"]
+    assert url == "http://example.test/mcp"
+
+
+def test_demo_api_runs_a_task(monkeypatch):
+    """The page and the MCP tools must run the same runtime."""
+    app = _app(monkeypatch, COC_ALLOWED_HOSTS="", COC_PROFILE="keyless")
+    with TestClient(app) as client:
+        response = client.post("/api/run", json={"prompt": "What is a Bloom filter?"})
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["status"] == "completed"
+    assert body["claims"]
+    assert body["answer"].strip()
+
+
+def test_demo_api_rejects_an_empty_prompt(monkeypatch):
+    app = _app(monkeypatch, COC_ALLOWED_HOSTS="")
+    with TestClient(app) as client:
+        response = client.post("/api/run", json={"prompt": "   "})
+    assert response.status_code == 400
+    assert "prompt is required" in response.json()["error"]

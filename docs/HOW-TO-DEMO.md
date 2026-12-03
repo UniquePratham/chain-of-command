@@ -39,13 +39,29 @@ You need **one** of these, depending on how deep you want to go:
 https://chain-of-command-sandy.vercel.app
 ```
 
-Check it is alive before you present:
+Check it is alive before you present.
+
+**Windows PowerShell** — use `curl.exe`, not `curl`. In Windows PowerShell 5.1,
+`curl` is an alias for `Invoke-WebRequest`, which has no `-s` flag, so the
+command silently asks you for a `Uri` instead of running:
+
+```powershell
+curl.exe -s https://chain-of-command-sandy.vercel.app/healthz
+```
+
+Or, without curl at all:
+
+```powershell
+Invoke-RestMethod https://chain-of-command-sandy.vercel.app/healthz
+```
+
+**macOS / Linux / Git Bash:**
 
 ```bash
 curl -s https://chain-of-command-sandy.vercel.app/healthz
 ```
 
-Expected:
+Expected, from any of them:
 
 ```json
 {"ok":true}
@@ -82,26 +98,25 @@ You get:
 
 **Say:** *"That's the whole auth story — `auth: none`. No login, no key, no token."*
 
-### Step 2 — run one task
+### Step 2 — connect to the endpoint
 
-Open **MCP Inspector** (the official MCP debugging tool, no install):
-
-```
-https://inspector.tools.smithery.ai/
-```
-
-Or use the local one:
+There is **no hosted inspector you can just open in a browser**. The official
+MCP Inspector runs locally. Start it:
 
 ```bash
 npx @modelcontextprotocol/inspector
 ```
 
-In the inspector:
+It prints a URL like `http://localhost:6274` and opens it. In the page:
 
-1. **Transport:** Streamable HTTP
+1. **Transport Type:** `Streamable HTTP`
 2. **URL:** `https://chain-of-command-sandy.vercel.app/mcp`
 3. Click **Connect**
 4. You should see **18 tools** listed
+
+> **If `npx` is slow or blocked**, skip the inspector entirely and use the
+> Python client in [section 4](#4-the-mcp-demo-what-the-judges-do). It is the
+> same connection, and it is the one used to verify this endpoint.
 
 ### Step 3 — call `run_task`
 
@@ -469,8 +484,8 @@ npx vercel deploy --prod --yes
 
 Then re-check:
 
-```bash
-curl -s https://chain-of-command-sandy.vercel.app/healthz
+```powershell
+curl.exe -s https://chain-of-command-sandy.vercel.app/healthz
 ```
 
 ### `421 Invalid Host header`
@@ -553,7 +568,15 @@ python -m pytest --timeout=120
 
 ## The one thing to remember
 
-If you forget every command above, remember this:
+If you forget every command above, remember this.
+
+**Windows PowerShell:**
+
+```powershell
+curl.exe -s https://chain-of-command-sandy.vercel.app/healthz
+```
+
+**macOS / Linux:**
 
 ```bash
 curl -s https://chain-of-command-sandy.vercel.app/healthz
