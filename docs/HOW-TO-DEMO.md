@@ -40,13 +40,11 @@ That is the demo. Everything below is how to make it land.
 
 ### What NOT to do
 
-Do not open MCP Inspector on stage. Inspector v2 opens on a **Servers dashboard**
-with an **Add Servers** button, a dropdown, and a connection form. That is a
-setup wizard. Walking a judge through it says "this is hard to use", which is the
-opposite of what you want to say.
-
-The inspector is a tool for *you* to verify the endpoint before you present. It
-is not the demo. The demo is the URL above.
+Do not open MCP Inspector as your **opening move**. The demo is the URL above:
+type a question, get a checked answer. The Inspector is for the follow-up
+question *"but is it really an MCP server?"* — and when you do open it, import
+the config file rather than typing a URL into a form. See
+[section 4](#4-the-mcp-demo--for-a-technical-judge).
 
 ### Before you present, check it is alive
 
@@ -199,13 +197,80 @@ https://chain-of-command-sandy.vercel.app/mcp-config.json
 **Say:** *"That's the file. Paste it into Claude Desktop or VS Code and the tools
 appear. No key, no token."*
 
-### Prove it with the official client
+### Path A — the Inspector web UI, using the config file
 
-**Do not open the Inspector's web UI on stage.** Inspector v2 opens on a
-*Servers* dashboard with an **Add Servers** button and a connection wizard. That
-is configuration, and walking a judge through it wastes the demo.
+This is the path to show if a judge wants to see the tools in a GUI. It takes
+about 20 seconds because the config file does the typing for you.
 
-Use the same tool in **CLI mode** instead. One command, no clicking:
+**Step 1.** Download the config:
+
+```
+https://chain-of-command-sandy.vercel.app/mcp-config.json
+```
+
+It contains:
+
+```json
+{
+  "mcpServers": {
+    "chain-of-command": {
+      "type": "http",
+      "url": "https://chain-of-command-sandy.vercel.app/mcp"
+    }
+  }
+}
+```
+
+**Step 2.** Start the Inspector:
+
+```bash
+npx @modelcontextprotocol/inspector
+```
+
+It prints a URL like `http://localhost:6274` and opens it. You land on a
+**Servers** dashboard.
+
+**Step 3.** Click **Add Servers** (top right), then **Import from client config**.
+
+**Step 4.** Under **From file**, upload the `mcp-config.json` you downloaded.
+
+It reads the file and shows:
+
+```
+New servers (1)
+  chain-of-command
+```
+
+**Step 5.** Click **Import 1 server**, then **Done**.
+
+> **If you have imported it before**, the dialog says **Already exists (1)**
+> instead, with **Overwrite / Skip / Rename**. Click **Overwrite**, then
+> **Import 1 server**.
+
+**Step 6.** Flip the switch on the `chain-of-command` card.
+
+The card turns green and shows:
+
+```
+chain-of-command          ● Connected
+HTTP  Streamable HTTP     MCP 2025-11-25
+https://chain-of-command-sandy.vercel.app/mcp
+```
+
+The message log on the right records `TOOLS/LIST → OK`. Click the **Tools** tab
+and all 18 tools are listed, including the five the brief names.
+
+**Say:** *"That's the official MCP Inspector. I imported the config file the
+portal asks for, and it connected with no URL typed and no credential."*
+
+> **Why the config file matters here:** without it you would have to click
+> **Add manually**, pick `Streamable HTTP`, and paste the URL by hand. The config
+> file removes every one of those steps, which is exactly why the portal asks
+> for it.
+
+### Path B — the Inspector in CLI mode
+
+If you want the tool list as text, with no clicking at all:
 
 ```bash
 npx @modelcontextprotocol/inspector --cli \
@@ -217,29 +282,9 @@ npx @modelcontextprotocol/inspector --cli \
 You get the full tool list as JSON. Verified output includes `run_task`,
 `get_task_status`, `get_task_result`, `get_task_trace`, `run_single_agent`.
 
-**Say:** *"That's the official MCP Inspector, in CLI mode, talking to our
-endpoint. Eighteen tools, no credential."*
+**Say:** *"Same server, same 18 tools, one command."*
 
-### If someone insists on the Inspector web UI
-
-Use the config file. Do not type a URL into a form.
-
-1. Download the config: `https://chain-of-command-sandy.vercel.app/mcp-config.json`
-2. Run `npx @modelcontextprotocol/inspector` and open the URL it prints
-3. Click **Add Servers** → **Import from client config**
-4. Under **From file**, upload the `mcp-config.json` you downloaded
-5. It shows **New servers (1): chain-of-command** → click **Import 1 server**
-6. Click **Done**, then flip the switch on the `chain-of-command` card
-
-Verified against Inspector v2.17.0: the card turns green, shows
-**Connected**, `MCP 2025-11-25`, and the message log records
-`TOOLS/LIST → OK`. The **Tools** tab then lists all 18, including the five the
-brief names.
-
-That is the whole point of shipping the config file: a judge imports it and is
-connected in two clicks, with no URL to mistype.
-
-### Or with a Python client
+### Path C — a Python client
 
 ```python
 import asyncio, json
