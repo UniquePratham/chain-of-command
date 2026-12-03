@@ -38,6 +38,16 @@ with numbered citations.
 
 That is the demo. Everything below is how to make it land.
 
+### What NOT to do
+
+Do not open MCP Inspector on stage. Inspector v2 opens on a **Servers dashboard**
+with an **Add Servers** button, a dropdown, and a connection form. That is a
+setup wizard. Walking a judge through it says "this is hard to use", which is the
+opposite of what you want to say.
+
+The inspector is a tool for *you* to verify the endpoint before you present. It
+is not the demo. The demo is the URL above.
+
 ### Before you present, check it is alive
 
 **Windows PowerShell** — use `curl.exe`, not `curl`. In Windows PowerShell 5.1,
@@ -191,7 +201,11 @@ appear. No key, no token."*
 
 ### Prove it with the official client
 
-This is the fastest way to show 18 tools over the wire:
+**Do not open the Inspector's web UI on stage.** Inspector v2 opens on a
+*Servers* dashboard with an **Add Servers** button and a connection wizard. That
+is configuration, and walking a judge through it wastes the demo.
+
+Use the same tool in **CLI mode** instead. One command, no clicking:
 
 ```bash
 npx @modelcontextprotocol/inspector --cli \
@@ -204,7 +218,26 @@ You get the full tool list as JSON. Verified output includes `run_task`,
 `get_task_status`, `get_task_result`, `get_task_trace`, `run_single_agent`.
 
 **Say:** *"That's the official MCP Inspector, in CLI mode, talking to our
-endpoint. Eighteen tools."*
+endpoint. Eighteen tools, no credential."*
+
+### If someone insists on the Inspector web UI
+
+Use the config file. Do not type a URL into a form.
+
+1. Download the config: `https://chain-of-command-sandy.vercel.app/mcp-config.json`
+2. Run `npx @modelcontextprotocol/inspector` and open the URL it prints
+3. Click **Add Servers** → **Import from client config**
+4. Under **From file**, upload the `mcp-config.json` you downloaded
+5. It shows **New servers (1): chain-of-command** → click **Import 1 server**
+6. Click **Done**, then flip the switch on the `chain-of-command` card
+
+Verified against Inspector v2.17.0: the card turns green, shows
+**Connected**, `MCP 2025-11-25`, and the message log records
+`TOOLS/LIST → OK`. The **Tools** tab then lists all 18, including the five the
+brief names.
+
+That is the whole point of shipping the config file: a judge imports it and is
+connected in two clicks, with no URL to mistype.
 
 ### Or with a Python client
 
