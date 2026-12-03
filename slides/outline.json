@@ -132,19 +132,26 @@
       "variant": "scientific-figure",
       "role": "evidence",
       "title": "This is the actual product",
-      "subtitle": "Rendered from the run store, not typed by hand",
+      "subtitle": "Live at chain-of-command-sandy.vercel.app — no login, no key",
       "figures": [
         {
-          "path": "C:/coc-deck/claims-wide.png",
+          "path": "C:/coc-deck/ui-light.png",
           "label": "A",
-          "title": "Claims and their evidence",
-          "caption": "Read back from the run store. Live at chain-of-command-sandy.vercel.app/mcp",
-          "alt_text": "Two accepted claims from a write-ahead-log run, each showing its DOI source and the stored excerpt that supports it."
+          "title": "Ask a question",
+          "caption": "The public page. Type a question, get a checked answer.",
+          "alt_text": "The Chain of Command chat page in light theme, showing a question box, four suggested questions, and a sidebar with theme and text-size controls."
+        },
+        {
+          "path": "C:/coc-deck/ui-dark.png",
+          "label": "B",
+          "title": "Read the evidence",
+          "caption": "Every claim carries its DOI and the stored excerpt.",
+          "alt_text": "The same page in dark theme after a run, showing an answer with numbered citations and two collapsed disclosures for claims and for the team."
         }
       ],
-      "figure_layout": "strip-readout",
+      "figure_layout": "panel-grid",
       "figure_frame": "ruled",
-      "interpretation": "Every claim carries the DOI it came from and the excerpt that supports it."
+      "interpretation": "Light and dark, four text sizes, evidence one click away."
     },
     {"type": "content",
       "variant": "matrix",
