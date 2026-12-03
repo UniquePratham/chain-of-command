@@ -30,14 +30,22 @@
   color: var(--body);
 }
 .reveal .slides { text-align: left; }
-.reveal .slides section { padding: 0 8px; }
+.reveal .slides section {
+  padding: 0 8px;
+  /* Fill the frame and centre the content, so a short slide does not leave a
+     dead band across the bottom half. */
+  height: 100%;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+}
 .reveal h1, .reveal h2, .reveal h3 {
   font-family: inherit; text-transform: none; color: var(--ink);
   font-weight: 700; letter-spacing: -0.025em; line-height: 1.1;
 }
 .reveal h1 { font-size: 2.9em; }
-.reveal h2 { font-size: 1.42em; margin: 0 0 0.55em; }
-.reveal p, .reveal li { font-size: 0.7em; line-height: 1.55; color: var(--body); }
+.reveal h2 { font-size: 1.72em; margin: 0 0 0.5em; }
+.reveal p, .reveal li { font-size: 0.8em; line-height: 1.55; color: var(--body); }
 .reveal .quiet { color: var(--quiet); }
 .reveal strong { color: var(--ink); font-weight: 650; }
 .reveal code {
@@ -54,112 +62,112 @@
 .rule { height: 1px; background: var(--rule); margin: 0 0 24px; }
 
 /* ---------- title ---------- */
-.title { padding-top: 30px; }
+.title { padding-top: 0; }
 .title h1 {
   font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  font-size: 3.4em; margin: 0 0 18px; letter-spacing: -0.03em;
+  font-size: 4.1em; margin: 0 0 26px; letter-spacing: -0.03em;
 }
-.title .lede { font-size: 0.82em; max-width: 620px; color: var(--body); }
+.title .lede { font-size: 0.95em; max-width: 720px; color: var(--body); line-height: 1.5; }
 .title .meta {
-  font-size: 0.46em; color: var(--quiet); margin-top: 40px;
-  padding-top: 14px; border-top: 1px solid var(--rule); max-width: 620px;
+  font-size: 0.54em; color: var(--quiet); margin-top: 52px;
+  padding-top: 18px; border-top: 1px solid var(--rule); max-width: 720px;
   letter-spacing: 0.04em;
 }
 
 /* ---------- the three failures: a diagram, not prose ---------- */
-.fails { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; }
+.fails { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 8px; }
 .fail {
-  border: 1px solid var(--rule); border-radius: 8px; padding: 18px 18px 16px;
+  border: 1px solid var(--rule); border-radius: 10px; padding: 26px 24px 24px;
   background: #fff;
 }
 .fail .icon {
-  width: 34px; height: 34px; border-radius: 8px; display: grid;
-  place-items: center; margin-bottom: 12px; font-size: 15px;
+  width: 46px; height: 46px; border-radius: 10px; display: grid;
+  place-items: center; margin-bottom: 18px; font-size: 21px;
 }
 .fail:nth-child(1) .icon { background: var(--warn-2); color: var(--warn); }
 .fail:nth-child(2) .icon { background: var(--warn-2); color: var(--warn); }
 .fail:nth-child(3) .icon { background: var(--bad-2); color: var(--bad); }
-.fail h4 { margin: 0 0 6px; font-size: 0.62em; color: var(--ink); font-weight: 650; }
-.fail p { margin: 0; font-size: 0.5em; color: var(--quiet); line-height: 1.5; }
+.fail h4 { margin: 0 0 9px; font-size: 0.78em; color: var(--ink); font-weight: 650; }
+.fail p { margin: 0; font-size: 0.62em; color: var(--quiet); line-height: 1.5; }
 .fail.danger { border-color: #e8c9c9; background: #fffafa; }
 
 /* ---------- pipeline ---------- */
 .pipe { display: flex; gap: 0; margin-top: 10px; }
 .pipe .step {
-  flex: 1; padding: 16px 14px; border: 1px solid var(--rule);
+  flex: 1; padding: 26px 20px; border: 1px solid var(--rule);
   background: #fff; position: relative;
 }
-.pipe .step:first-child { border-radius: 8px 0 0 8px; }
-.pipe .step:last-child { border-radius: 0 8px 8px 0; }
+.pipe .step:first-child { border-radius: 10px 0 0 10px; }
+.pipe .step:last-child { border-radius: 0 10px 10px 0; }
 .pipe .step + .step { border-left: none; }
 .pipe .step .n {
-  font-size: 0.42em; color: var(--accent); font-weight: 700;
-  letter-spacing: 0.08em; margin-bottom: 6px;
+  font-size: 0.5em; color: var(--accent); font-weight: 700;
+  letter-spacing: 0.08em; margin-bottom: 10px;
 }
-.pipe .step .t { font-size: 0.56em; font-weight: 650; color: var(--ink); }
-.pipe .step .d { font-size: 0.44em; color: var(--quiet); margin-top: 5px; line-height: 1.45; }
+.pipe .step .t { font-size: 0.7em; font-weight: 650; color: var(--ink); }
+.pipe .step .d { font-size: 0.55em; color: var(--quiet); margin-top: 8px; line-height: 1.45; }
 
 /* ---------- the claim anatomy: the key diagram ---------- */
-.anatomy { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 6px; }
+.anatomy { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 6px; }
 .anatomy .col h4 {
-  font-size: 0.46em; color: var(--quiet); font-weight: 600;
-  letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 10px;
+  font-size: 0.54em; color: var(--quiet); font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 12px;
 }
 .claimbox {
-  border: 1px solid var(--rule); border-left: 3px solid var(--accent);
-  border-radius: 6px; padding: 14px 16px; background: #fff;
+  border: 1px solid var(--rule); border-left: 4px solid var(--accent);
+  border-radius: 8px; padding: 22px 24px; background: #fff;
 }
-.claimbox .badges { margin-bottom: 9px; }
+.claimbox .badges { margin-bottom: 14px; }
 .claimbox .badge {
-  display: inline-block; font-size: 0.38em; padding: 2px 8px; border-radius: 999px;
-  border: 1px solid #bfe0d6; color: var(--accent); margin-right: 6px;
+  display: inline-block; font-size: 0.46em; padding: 3px 11px; border-radius: 999px;
+  border: 1px solid #bfe0d6; color: var(--accent); margin-right: 8px;
   text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600;
 }
 .claimbox .badge.grey { border-color: var(--rule); color: var(--quiet); }
-.claimbox .text { font-size: 0.54em; color: var(--ink); line-height: 1.5; }
+.claimbox .text { font-size: 0.68em; color: var(--ink); line-height: 1.5; }
 .claimbox .src {
-  font-size: 0.42em; color: var(--quiet); margin-top: 10px;
+  font-size: 0.5em; color: var(--quiet); margin-top: 16px;
   font-family: "SF Mono", Consolas, monospace;
 }
 .evbox {
-  border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px;
+  border: 1px solid var(--rule); border-radius: 8px; padding: 22px 24px;
   background: #f7f6f3;
 }
-.evbox .text { font-size: 0.5em; color: var(--body); line-height: 1.55; }
+.evbox .text { font-size: 0.64em; color: var(--body); line-height: 1.55; }
 .evbox .tag {
-  font-size: 0.38em; color: var(--quiet); text-transform: uppercase;
-  letter-spacing: 0.07em; margin-bottom: 8px; font-weight: 600;
+  font-size: 0.46em; color: var(--quiet); text-transform: uppercase;
+  letter-spacing: 0.07em; margin-bottom: 12px; font-weight: 600;
 }
 .arrow {
   display: grid; place-items: center; color: var(--accent); font-size: 1.1em;
 }
 
 /* ---------- reject / repair ---------- */
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 6px; }
-.pair > div { padding: 16px 18px; border-radius: 8px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 6px; }
+.pair > div { padding: 24px 26px; border-radius: 10px; }
 .pair .before { background: var(--bad-2); border: 1px solid #eccfcf; }
 .pair .after { background: var(--accent-2); border: 1px solid #c6e2d9; }
 .pair .label {
-  font-size: 0.4em; letter-spacing: 0.08em; text-transform: uppercase;
-  font-weight: 700; margin-bottom: 10px;
+  font-size: 0.5em; letter-spacing: 0.08em; text-transform: uppercase;
+  font-weight: 700; margin-bottom: 14px;
 }
 .pair .before .label { color: var(--bad); }
 .pair .after .label { color: var(--accent); }
-.pair .q { font-size: 0.6em; color: var(--ink); margin: 0 0 10px; line-height: 1.45; }
-.pair .why { font-size: 0.44em; color: var(--quiet); margin: 0; line-height: 1.5; }
+.pair .q { font-size: 0.76em; color: var(--ink); margin: 0 0 14px; line-height: 1.45; }
+.pair .why { font-size: 0.56em; color: var(--quiet); margin: 0; line-height: 1.5; }
 .pair .why code { font-size: 0.95em; }
 
 /* ---------- figures ---------- */
-.figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 6px; }
+.figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 6px; }
 .fig {
-  border: 1px solid var(--rule); border-radius: 8px; padding: 16px 16px 14px;
+  border: 1px solid var(--rule); border-radius: 10px; padding: 24px 22px 20px;
   background: #fff;
 }
 .fig .n {
-  font-size: 1.55em; color: var(--ink); font-weight: 700;
+  font-size: 2.1em; color: var(--ink); font-weight: 700;
   font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: -0.03em;
 }
-.fig .k { font-size: 0.42em; color: var(--quiet); margin-top: 8px; line-height: 1.4; }
+.fig .k { font-size: 0.54em; color: var(--quiet); margin-top: 12px; line-height: 1.4; }
 
 /* ---------- risk table ---------- */
 .reveal table { font-size: 0.56em; border-collapse: collapse; width: 100%; }
@@ -270,17 +278,17 @@
 <div class="reveal">
 <div class="slides">
 
-<!-- 1 -->
+<!-- 1 — TITLE -->
 <section class="title">
   <h1>Chain of Command</h1>
   <p class="lede">
     One prompt goes in. A team is built for it, the work is checked, and the
     answer comes back with a source behind every claim.
   </p>
-  <p class="meta">SEED Hackathon 2026 &nbsp;·&nbsp; Brief 02, Multi-Agent Systems</p>
+  <p class="meta">SEED Hackathon 2026 &nbsp;·&nbsp; Brief 02, Multi-Agent Systems &nbsp;·&nbsp; Team #29 Utopians</p>
 </section>
 
-<!-- 2 — three failures as a diagram -->
+<!-- 2 — PROBLEM -->
 <section>
   <h2>One agent, three ways to fail</h2>
   <div class="rule draw-rule fragment fade"></div>
@@ -301,12 +309,12 @@
       <p>An invented figure reads exactly like a sourced one.</p>
     </div>
   </div>
-  <p class="quiet fragment fade" style="font-size:0.52em; margin-top:22px">
+  <p class="quiet fragment fade" style="font-size:0.66em; margin-top:30px">
     The third one is the dangerous one, because nothing in the output marks it.
   </p>
 </section>
 
-<!-- 3 — pipeline -->
+<!-- 3 — SOLUTION: the pipeline -->
 <section>
   <h2>The team builds itself</h2>
   <div class="rule draw-rule fragment fade"></div>
@@ -332,13 +340,13 @@
       <div class="d">Accepted claims only</div>
     </div>
   </div>
-  <p class="quiet fragment fade" style="font-size:0.5em; margin-top:20px">
+  <p class="quiet fragment fade" style="font-size:0.64em; margin-top:28px">
     No medical agent, no travel agent, no finance agent in the codebase. The
     roles come from the prompt.
   </p>
 </section>
 
-<!-- 4 — claim anatomy: the key diagram -->
+<!-- 4 — APPROACH: claim anatomy -->
 <section>
   <h2>A claim is only accepted with its evidence</h2>
   <div class="rule draw-rule fragment fade"></div>
@@ -369,13 +377,13 @@
       </div>
     </div>
   </div>
-  <p class="quiet fragment fade" style="font-size:0.5em; margin-top:18px">
+  <p class="quiet fragment fade" style="font-size:0.64em; margin-top:26px">
     A URL on its own is never evidence. The data model refuses to build a
     passage with an empty excerpt, so a citation that looks valid cannot exist.
   </p>
 </section>
 
-<!-- 5 — reject / repair -->
+<!-- 5 — APPROACH: reject and repair -->
 <section>
   <h2>When a claim fails, only that claim goes back</h2>
   <div class="rule draw-rule fragment fade"></div>
@@ -393,13 +401,35 @@
         stored.</p>
     </div>
   </div>
-  <p class="quiet fragment fade" style="font-size:0.52em; margin-top:20px">
+  <p class="quiet fragment fade" style="font-size:0.66em; margin-top:28px">
     The reviewer did not rewrite the answer. It rejected one claim and sent it
     back to the agent responsible. The rest of the work survived.
   </p>
 </section>
 
-<!-- 6 — the product -->
+<!-- 6 — IMPACT: measured numbers -->
+<section>
+  <h2>Measured, not estimated</h2>
+  <div class="rule draw-rule fragment fade"></div>
+  <div class="figures stagger fragment">
+    <div class="fig"><div class="n">18</div><div class="k">MCP tools</div></div>
+    <div class="fig"><div class="n">141</div><div class="k">tests passing</div></div>
+    <div class="fig"><div class="n">47/47</div><div class="k">submission checks</div></div>
+    <div class="fig"><div class="n">0</div><div class="k">keys a judge needs</div></div>
+  </div>
+  <div class="figures stagger fragment" style="margin-top:14px">
+    <div class="fig"><div class="n">2</div><div class="k">agents for one prompt</div></div>
+    <div class="fig"><div class="n">10</div><div class="k">tool calls per run</div></div>
+    <div class="fig"><div class="n">2/2</div><div class="k">claims accepted</div></div>
+    <div class="fig"><div class="n">0.75s</div><div class="k">wall clock</div></div>
+  </div>
+  <p class="quiet" style="font-size:0.58em; margin-top:26px">
+    From a live run on the public endpoint, keyless profile — real retrieved
+    sources, no model key.
+  </p>
+</section>
+
+<!-- 7 — IMPACT: the live product -->
 <section>
   <h2>This is the actual product</h2>
   <div class="rule draw-rule fragment fade"></div>
@@ -407,109 +437,13 @@
     <img src="../artifacts/shots/dashboard-claims.png"
          alt="Claims and their evidence in the run dashboard">
   </div>
-  <p class="quiet" style="font-size:0.46em; margin-top:10px">
-    Rendered from the run store, not typed by hand.
+  <p class="quiet" style="font-size:0.56em; margin-top:14px">
+    Rendered from the run store, not typed by hand. Live at
+    <code>chain-of-command-sandy.vercel.app/mcp</code>
   </p>
 </section>
 
-<!-- 7 — risks -->
-<section>
-  <h2>What we did about the obvious risks</h2>
-  <div class="rule draw-rule fragment fade"></div>
-  <table>
-    <thead><tr><th style="width:32%">Risk</th><th>What we did</th></tr></thead>
-    <tbody>
-      <tr class="fragment fade"><td>An agent runs a shell command</td>
-        <td>No shell tool exists. The tool list is fixed and typed.</td></tr>
-      <tr class="fragment fade"><td>A calculator expression escapes</td>
-        <td>AST walk with an operator allowlist. Imports, attribute access and
-            lambdas rejected.</td></tr>
-      <tr class="fragment fade"><td>A page tells the agent to ignore its task</td>
-        <td>Retrieved text is scanned, passed as data, and the attempt is
-            counted.</td></tr>
-      <tr class="fragment fade"><td>A run never ends</td>
-        <td>Workers, rounds, messages, wall clock and model calls all capped.</td></tr>
-      <tr class="fragment fade"><td>The model invents a citation</td>
-        <td>Markers beyond the accepted-claim count are stripped.</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<!-- 8 — the comparison -->
-<section>
-  <h2>Does the team beat one agent?</h2>
-  <div class="rule draw-rule fragment fade"></div>
-  <p class="fragment rise" style="font-size:0.72em; color:var(--ink); max-width:700px">
-    Same prompt, same model, same tools. Two answers relabelled A and B, with
-    the mapping in a separate key file.
-  </p>
-  <div class="figures stagger fragment" style="margin-top:22px">
-    <div class="fig"><div class="n">4</div><div class="k">weighted dimensions</div></div>
-    <div class="fig"><div class="n">A/B</div><div class="k">blind labels</div></div>
-    <div class="fig"><div class="n">1</div><div class="k">key file, sealed</div></div>
-    <div class="fig"><div class="n">±0</div><div class="k">cost hidden</div></div>
-  </div>
-  <p class="quiet fragment fade" style="font-size:0.5em; margin-top:20px">
-    Correctness, completeness, support, calibration. Cost is reported either
-    way, including when the team used more calls.
-  </p>
-</section>
-
-<!-- 9 — numbers -->
-<section>
-  <h2>Measured, not estimated</h2>
-  <div class="rule draw-rule fragment fade"></div>
-  <div class="figures stagger fragment">
-    <div class="fig"><div class="n">18</div><div class="k">MCP tools</div></div>
-    <div class="fig"><div class="n">129</div><div class="k">tests passing</div></div>
-    <div class="fig"><div class="n">4,404</div><div class="k">lines of source</div></div>
-    <div class="fig"><div class="n">21</div><div class="k">modules</div></div>
-  </div>
-  <div class="figures stagger fragment" style="margin-top:14px">
-    <div class="fig"><div class="n">2</div><div class="k">agents for one prompt</div></div>
-    <div class="fig"><div class="n">2/2</div><div class="k">claims accepted</div></div>
-    <div class="fig"><div class="n">2</div><div class="k">evidence records</div></div>
-    <div class="fig"><div class="n">2.1s</div><div class="k">wall clock</div></div>
-  </div>
-  <p class="quiet" style="font-size:0.46em; margin-top:18px">
-    From a live run on the keyless profile, which answers from real retrieved
-    sources with no model key.
-  </p>
-</section>
-
-<!-- 10 — tools -->
-<section>
-  <h2>How a judge reaches it</h2>
-  <div class="rule draw-rule fragment fade"></div>
-  <p class="fragment rise" style="font-size:0.62em; color:var(--ink)">
-    One public endpoint. No login, no key, no token.
-  </p>
-  <div class="tools stagger fragment" style="margin-top:16px">
-    <div class="tool primary"><div class="name">run_task</div>
-      <div class="desc">Hand the team one task</div></div>
-    <div class="tool primary"><div class="name">get_task_status</div>
-      <div class="desc">Poll until it finishes</div></div>
-    <div class="tool primary"><div class="name">get_task_result</div>
-      <div class="desc">Answer, claims, metrics</div></div>
-    <div class="tool primary"><div class="name">get_task_trace</div>
-      <div class="desc">Which agent did what</div></div>
-    <div class="tool primary"><div class="name">run_single_agent</div>
-      <div class="desc">The baseline to compare</div></div>
-    <div class="tool"><div class="name">get_task_evidence</div>
-      <div class="desc">Evidence behind a claim</div></div>
-    <div class="tool"><div class="name">compare_with_baseline</div>
-      <div class="desc">Paired comparison</div></div>
-    <div class="tool"><div class="name">reset_demo_data</div>
-      <div class="desc">Start fresh between tests</div></div>
-    <div class="tool"><div class="name">health</div>
-      <div class="desc">Liveness check</div></div>
-  </div>
-  <p class="quiet fragment fade" style="font-size:0.44em; margin-top:14px">
-    The five highlighted are the ones the brief names.
-  </p>
-</section>
-
-<!-- 11 — close -->
+<!-- 8 — CLOSE -->
 <section>
   <h2>What we would fix next</h2>
   <div class="rule draw-rule fragment fade"></div>
@@ -531,11 +465,10 @@
       <p>The harness exists. The scores are the missing input.</p>
     </div>
   </div>
-  <p class="fragment rise" style="font-size:0.78em; color:var(--ink); margin-top:26px; max-width:720px">
+  <p class="fragment rise" style="font-size:0.92em; color:var(--ink); margin-top:34px; max-width:720px">
     A team of agents is worth its cost only when its work can be checked.
   </p>
 </section>
-
 </div>
 </div>
 
@@ -548,8 +481,7 @@ Reveal.initialize({
   width: 1280, height: 720, margin: 0.07
 });
 
-const transitions = ['fade','slide','convex','slide','fade','zoom',
-                     'slide','fade','slide','convex','fade'];
+const transitions = ['fade','slide','convex','slide','fade','zoom','slide','fade'];
 document.querySelectorAll('.slides > section').forEach((s, i) => {
   s.setAttribute('data-transition', transitions[i % transitions.length]);
 });

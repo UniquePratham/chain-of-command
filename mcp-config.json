@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "chain-of-command": {
+      "type": "http",
+      "url": "https://chain-of-command-sandy.vercel.app/mcp",
+      "headers": {}
+    }
+  }
+}
