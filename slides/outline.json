@@ -1,0 +1,197 @@
+{
+  "deck_style": {
+    "style_preset": "sunset-investor",
+    "composition_grammar": "investor-thesis-stage",
+    "style_seed": "chain-of-command-seed-2026",
+    "header_variant": "auto",
+    "footer_mode": "source-line",
+    "footer_page_numbers": true,
+    "readability_contract": {
+      "min_title_pt": 28,
+      "min_body_pt": 16,
+      "min_support_pt": 13,
+      "min_caption_pt": 9,
+      "min_footer_pt": 9,
+      "min_metadata_pt": 9,
+      "max_title_lines": 2
+    }
+  },
+  "slides": [
+    {
+      "type": "title",
+      "role": "title",
+      "title": "Chain of Command",
+      "subtitle": "A team of agents that shows its receipts. One prompt in, a reviewed answer out, with a source behind every claim.",
+      "kicker": "SEED Hackathon 2026  ·  Brief 02  ·  Team #29 Utopians"
+    },
+    {
+      "type": "content",
+      "variant": "comparison-2col",
+      "role": "comparison",
+      "title": "The failure is invisible, not wrong",
+      "subtitle": "A single agent on a long task produces two kinds of sentence that look identical",
+      "left": {
+        "title": "What it actually knew",
+        "bullets": [
+          "Retrieved from a source it can name.",
+          "Reproducible by anyone who checks.",
+          "Safe to act on."
+        ]
+      },
+      "right": {
+        "title": "What it filled in",
+        "bullets": [
+          "Invented, but phrased with the same confidence.",
+          "No marker separates it from the sourced text.",
+          "The reader cannot tell which is which."
+        ]
+      },
+      "footer": "Nothing in the output marks the difference. That is the whole problem."
+    },
+    {
+      "type": "content",
+      "variant": "flow",
+      "role": "evidence",
+      "title": "The team is built for the question",
+      "subtitle": "There is no roster of topic agents in the codebase. The roles come from the prompt.",
+      "flow_steps": [
+        {
+          "title": "Planner",
+          "detail": "Splits the prompt into a dependency graph."
+        },
+        {
+          "title": "Agent factory",
+          "detail": "Creates a specialist per subtask at run time."
+        },
+        {
+          "title": "Workers",
+          "detail": "Run in parallel, call allowlisted tools, message each other."
+        },
+        {
+          "title": "Reviewers",
+          "detail": "Reject a specific claim and send it back to its author."
+        }
+      ],
+      "footer": "Synthesis uses accepted claims only, and lists what it could not support."
+    },
+    {
+      "type": "content",
+      "variant": "comparison-2col",
+      "role": "comparison",
+      "title": "A claim is accepted only with its evidence",
+      "subtitle": "The same sentence, before and after review",
+      "left": {
+        "title": "Rejected",
+        "bullets": [
+          "The measured improvement was 47 percent.",
+          "47 appears in none of the evidence attached to it.",
+          "Sent back to the agent that wrote it."
+        ]
+      },
+      "right": {
+        "title": "Accepted",
+        "bullets": [
+          "The measured improvement was 12 percent.",
+          "calc = 3 / 25 * 100, with the inputs stored.",
+          "Reaches the answer with a citation."
+        ]
+      },
+      "footer": "A URL alone is never evidence: the data model refuses a passage with an empty excerpt."
+    },
+    {"type": "content",
+      "variant": "stats",
+      "role": "evidence",
+      "title": "Measured, not estimated",
+      "subtitle": "Keyless profile: real retrieved sources, no model key",
+      "facts": [
+        {
+          "value": 18,
+          "label": "MCP tools",
+          "detail": "Public, no login, no token"
+        },
+        {
+          "value": 141,
+          "label": "tests passing",
+          "detail": "Including the deployment defects"
+        },
+        {
+          "value": 47,
+          "label": "submission checks",
+          "detail": "47 of 47 against the live URL"
+        },
+        {
+          "value": 0,
+          "label": "keys a judge needs",
+          "detail": "Opens with no credential"
+        }
+      ],
+      "footer": "One live run: 2 agents, 10 tool calls, 2 of 2 claims accepted, 0.75 s wall clock."
+    },
+    {
+      "type": "content",
+      "variant": "scientific-figure",
+      "role": "evidence",
+      "title": "This is the actual product",
+      "subtitle": "Rendered from the run store, not typed by hand",
+      "figures": [
+        {
+          "path": "C:/coc-deck/claims-wide.png",
+          "label": "A",
+          "title": "Claims and their evidence",
+          "caption": "Read back from the run store. Live at chain-of-command-sandy.vercel.app/mcp",
+          "alt_text": "Two accepted claims from a write-ahead-log run, each showing its DOI source and the stored excerpt that supports it."
+        }
+      ],
+      "figure_layout": "strip-readout",
+      "figure_frame": "ruled",
+      "interpretation": "Every claim carries the DOI it came from and the excerpt that supports it."
+    },
+    {"type": "content",
+      "variant": "matrix",
+      "role": "decision",
+      "title": "What we did about the obvious risks",
+      "subtitle": "Each control is enforced in code, not in a prompt",
+      "quadrants": [
+        {
+          "title": "Shell command",
+          "body": "No shell tool exists. The list is fixed and typed."
+        },
+        {
+          "title": "Calculator escape",
+          "body": "AST walk with an operator allowlist. Imports and lambdas rejected."
+        },
+        {
+          "title": "Prompt injection",
+          "body": "Retrieved text is scanned, passed as data, and counted."
+        },
+        {
+          "title": "A run never ends",
+          "body": "Workers, rounds, messages and wall clock are capped."
+        }
+      ],
+      "summary_callout": "Citation markers beyond the accepted-claim count are stripped."
+    },
+    {
+      "type": "content",
+      "variant": "comparison-2col",
+      "role": "comparison",
+      "title": "What we would fix next",
+      "subtitle": "Stated plainly, because a jury will ask",
+      "left": {
+        "title": "Known limits",
+        "bullets": [
+          "Keyless is not a model: it answers from retrieved sources and says when it found nothing.",
+          "Contradiction detection is shallow: a shared subject with a disagreeing number, not entailment."
+        ]
+      },
+      "right": {
+        "title": "What is missing",
+        "bullets": [
+          "Grading needs a human. The blind A/B harness exists; the scores are the missing input.",
+          "A team of agents is worth its cost only when its work can be checked."
+        ]
+      },
+      "footer": "Team #29 Utopians  ·  Pratham Agarwal, Gaurab Samadder, Santanu Shaw"
+    }
+  ]
+}
