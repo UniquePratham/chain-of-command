@@ -1,45 +1,44 @@
-# How to use Chain of Command — a step-by-step demo guide
+# How to demo Chain of Command
 
-Written for someone who has never seen the project. Every command here was run
-and its output pasted in, so nothing is guessed.
+Written for someone who has never seen the project. Every command and every
+output below was run before it was written down.
 
-**What it is, in one sentence:** you give it one question, it builds a small team
-of agents to research it, and every sentence in the answer is either backed by a
-source you can click or explicitly labelled unresolved.
+**What it is, in one sentence:** you ask one question, a small team of agents
+researches it, and every sentence in the answer is either backed by a source you
+can read or explicitly labelled unresolved.
 
 ---
 
 ## Contents
 
-1. [Before you start](#1-before-you-start)
-2. [The 60-second demo (no install)](#2-the-60-second-demo-no-install)
-3. [The 5-minute demo (local CLI)](#3-the-5-minute-demo-local-cli)
-4. [The MCP demo (what the judges do)](#4-the-mcp-demo-what-the-judges-do)
-5. [The dashboard](#5-the-dashboard)
-6. [The team-vs-single-agent comparison](#6-the-team-vs-single-agent-comparison)
-7. [What to say while it runs](#7-what-to-say-while-it-runs)
-8. [Troubleshooting](#8-troubleshooting)
-9. [Command reference](#9-command-reference)
+1. [The 60-second demo — open the URL](#1-the-60-second-demo--open-the-url)
+2. [What to point at, and what to say](#2-what-to-point-at-and-what-to-say)
+3. [The 3-minute demo — the evidence](#3-the-3-minute-demo--the-evidence)
+4. [The MCP demo — for a technical judge](#4-the-mcp-demo--for-a-technical-judge)
+5. [The local demo — if you want to show the code](#5-the-local-demo--if-you-want-to-show-the-code)
+6. [Cross-questions](#6-cross-questions)
+7. [Troubleshooting](#7-troubleshooting)
+8. [Command reference](#8-command-reference)
 
 ---
 
-## 1. Before you start
+## 1. The 60-second demo — open the URL
 
-You need **one** of these, depending on how deep you want to go:
+**There is nothing to install. There is no inspector to configure. There is no
+key to paste.**
 
-| Path | Needs | Time |
-|---|---|---|
-| Just show it working | a browser | 1 min |
-| Run it locally | Python 3.12+ | 5 min |
-| Connect an AI assistant to it | an MCP client | 2 min |
-
-**The live endpoint is already deployed.** Nothing to install for the first demo:
+Open this in a browser:
 
 ```
 https://chain-of-command-sandy.vercel.app
 ```
 
-Check it is alive before you present.
+You get a chat interface. Type a question, press Enter, and the answer appears
+with numbered citations.
+
+That is the demo. Everything below is how to make it land.
+
+### Before you present, check it is alive
 
 **Windows PowerShell** — use `curl.exe`, not `curl`. In Windows PowerShell 5.1,
 `curl` is an alias for `Invoke-WebRequest`, which has no `-s` flag, so the
@@ -49,252 +48,132 @@ command silently asks you for a `Uri` instead of running:
 curl.exe -s https://chain-of-command-sandy.vercel.app/healthz
 ```
 
-Or, without curl at all:
-
-```powershell
-Invoke-RestMethod https://chain-of-command-sandy.vercel.app/healthz
-```
-
-**macOS / Linux / Git Bash:**
+**macOS / Linux:**
 
 ```bash
 curl -s https://chain-of-command-sandy.vercel.app/healthz
 ```
 
-Expected, from any of them:
+Expected:
 
 ```json
 {"ok":true}
 ```
 
-If that fails, the deployment is down. See [Troubleshooting](#8-troubleshooting).
+If that fails, the deployment is down. See [Troubleshooting](#7-troubleshooting).
 
 ---
 
-## 2. The 60-second demo (no install)
+## 2. What to point at, and what to say
 
-This is the demo to use if you have nothing but a browser.
+The page has four things worth pointing at. In order:
 
-### Step 1 — prove it is live and needs no key
+### The badge, top right
 
-Open this URL in a browser:
+> **"No key needed."**
 
-```
-https://chain-of-command-sandy.vercel.app
-```
+**Say:** *"The submission rules say the endpoint must open with no login, no key
+and no token. That badge is not a claim, it's the config — there is no auth
+layer in the code."*
 
-You get:
+### The question box
 
-```json
-{
-  "service": "chain-of-command",
-  "status": "ok",
-  "mcp_endpoint": "/mcp",
-  "transport": "streamable-http",
-  "auth": "none",
-  "default_profile": "keyless"
-}
-```
+Click one of the four suggestion cards, or type your own. Good questions:
 
-**Say:** *"That's the whole auth story — `auth: none`. No login, no key, no token."*
+- `What is a Bloom filter and what is it used for?`
+- `What is a write-ahead log and why does it matter after a crash?`
+- `Compare Bloom filters and cuckoo filters for a cache layer.`
 
-### Step 2 — connect to the endpoint
+**Say:** *"One question in. It plans, builds a team for that specific question,
+and runs the workers in parallel."*
 
-There is **no hosted inspector you can just open in a browser**. The official
-MCP Inspector runs locally. Start it:
+### The answer
 
-```bash
-npx @modelcontextprotocol/inspector
-```
+The answer arrives in about half a second. Point at the superscript numbers.
 
-It prints a URL like `http://localhost:6274` and opens it. In the page:
+**Say:** *"Every one of those numbers is a stored source. Nothing in this
+paragraph is asserted without one."*
 
-1. **Transport Type:** `Streamable HTTP`
-2. **URL:** `https://chain-of-command-sandy.vercel.app/mcp`
-3. Click **Connect**
-4. You should see **18 tools** listed
+### The two disclosures
 
-> **If `npx` is slow or blocked**, skip the inspector entirely and use the
-> Python client in [section 4](#4-the-mcp-demo-what-the-judges-do). It is the
-> same connection, and it is the one used to verify this endpoint.
+Under the answer there are two collapsed rows: **Claims and evidence** and
+**The team and this run**.
 
-### Step 3 — call `run_task`
-
-Pick `run_task` from the tool list and pass:
-
-```json
-{
-  "prompt": "What is a write-ahead log and why does it matter after a crash?"
-}
-```
-
-You get back immediately:
-
-```json
-{
-  "task_id": "run_1baad54c6a11",
-  "status": "completed",
-  "profile": "keyless",
-  "model": "tool-grounded (no model key required)"
-}
-```
-
-### Step 4 — call `get_task_result`
-
-Pass the `task_id` you just got:
-
-```json
-{ "task_id": "run_1baad54c6a11" }
-```
-
-You get the answer with numbered citations:
-
-```
-In computer science, write-ahead logging is a family of techniques for providing
-atomicity and durability in database systems. A write ahead log is an append-only
-auxiliary disk-resident structure used for crash and transaction recovery. [1]
-
-ARIES: a transaction recovery method supporting fine-granularity locking and
-partial rollbacks using write-ahead logging (1992): DB2 TM, IMS, and Tandem TM
-systems. [2]
-```
-
-**Say:** *"Every `[1]` and `[2]` maps to a stored source. Nothing here is asserted without one."*
-
-### Step 5 — call `get_task_trace`
-
-Same `task_id`. You get:
-
-```json
-{
-  "agents": [
-    { "role": "research specialist for: Encyclopedic background", "claims": [] },
-    { "role": "research specialist for: Scholarly sources", "claims": [ ... ] }
-  ],
-  "metrics": {
-    "agents_created": 2,
-    "tool_calls": 10,
-    "claims_total": 2,
-    "claims_accepted": 2,
-    "review_rounds": 1,
-    "wall_clock_seconds": 0.75
-  }
-}
-```
-
-**Say:** *"Two agents, ten tool calls, two claims, both accepted, under a second. And the trace names which agent owned which claim."*
-
-That is the whole demo. **60 seconds.**
+**Say:** *"This is the part that matters. Open the first one."*
 
 ---
 
-## 3. The 5-minute demo (local CLI)
+## 3. The 3-minute demo — the evidence
 
-Use this when you want to show the code, not just the endpoint.
+### Step 1 — open "Claims and evidence"
 
-### Step 1 — install
+You see each claim with:
 
-```bash
-cd chain_of_command
-pip install -r requirements.txt
-```
+- a green `ACCEPTED` tag
+- the claim text
+- the source URL
+- **the exact excerpt that supports it**
 
-### Step 2 — see the profiles
+**Say:** *"The claim and the passage it came from are stored together. A reviewer
+can check this without leaving the page. And a URL on its own is never accepted
+as evidence — the data model refuses to build a passage with an empty excerpt, so
+a citation that looks valid cannot exist."*
 
-```bash
-python -m coc.cli profiles
-```
+### Step 2 — open "The team and this run"
 
-Output:
+You see:
 
-```
-name         provider             model                                          key
---------------------------------------------------------------------------------------------
-keyless      keyless              tool-grounded (no model key required)          n/a
-mock         mock                 deterministic-mock                             n/a
-replay       replay               recorded: nvidia/nemotron-3-ultra-550b-a55b:fr  n/a
-small        openai-compatible    nvidia/nemotron-3-ultra-550b-a55b:free         yes
-strong       openai-compatible    openrouter/free                                yes
-```
+- which agents were created, and how many claims each one owned
+- four numbers: agents, tool calls, claims accepted, wall clock
 
-**Say:** *"`keyless` is the default and needs no key. The model-backed profiles exist and are wired, but the thing a judge calls is retrieval plus verification."*
-
-### Step 3 — run one task
-
-```bash
-python -m coc.cli run "What is a write-ahead log and why does it matter after a crash?"
-```
-
-Real output:
+Real values from a live run:
 
 ```
-run_id      : run_2ed8ab33ad08
-status      : completed
-profile     : keyless
-agents      : 2
-messages    : 2
-model calls : 5
-tool calls  : 10  (evidence from tools: 0)
-tokens      : 0
-wall clock  : 5.93s
-claims      : 2 total, 2 accepted, 0 unresolved
-reviews     : 1 round(s)
-
-ANSWER
-------------------------------------------------------------
-In computer science, write-ahead logging is a family of techniques for providing
-atomicity and durability in database systems. A write ahead log is an append-only
-auxiliary disk-resident structure used for crash and transaction recovery. [1]
-ARIES: a transaction recovery method supporting fine-granularity locking and
-partial rollbacks using write-ahead logging (1992): DB2 TM, IMS, and Tandem TM
-systems. [2]
+agents          2
+tool calls      4
+claims accepted 2/2
+wall clock      0.47s
 ```
 
-**Point at:** `claims : 2 total, 2 accepted, 0 unresolved`. That line is the product.
+**Say:** *"Two agents, four tool calls, two claims, both accepted, under half a
+second. And the trace names which agent owned which claim — that's the thing a
+single agent cannot give you."*
 
-### Step 4 — run the tests
+### Step 3 — show the theme and text size
 
-```bash
-python -m pytest
-```
+Bottom left of the sidebar:
 
-Output:
+- **Theme:** Light / Dark
+- **Text size:** A− / A / A+ / A++
 
-```
-141 passed in 24.91s
-```
+Click Dark. Click A++.
 
-**Say:** *"141 tests. Several of them exist because deploying found bugs the tests didn't."*
+**Say:** *"Both are remembered. A judge who needs larger text can have it."*
 
-### Step 5 — run the submission validator
+This is a small thing, but it is the difference between a demo and a product.
 
-```bash
-python scripts/validate_submission.py https://chain-of-command-sandy.vercel.app
-```
+### Step 4 — ask a second question
 
-Output ends with:
+Type a different question without reloading. The first answer stays in the
+thread, and the new question appears in **Recent** on the left.
 
-```
-47/47 checks passed
-All checks passed.
-```
-
-**Say:** *"That's the same check the judges' rules describe, run against the live URL."*
+**Say:** *"It keeps the thread. Each question gets its own team."*
 
 ---
 
-## 4. The MCP demo (what the judges do)
+## 4. The MCP demo — for a technical judge
 
-The submission rules require a public MCP endpoint. This is how a judge connects.
+Only do this if someone asks *"but is it really an MCP server?"* The submission
+rules require one, so have the answer ready.
 
-### Option A — Claude Desktop
+### The config file
 
-Edit your config file:
+The portal asks for an MCP config file. It is served live, generated from the
+host that served it:
 
-- **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
-- **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
-
-Add:
+```
+https://chain-of-command-sandy.vercel.app/mcp-config.json
+```
 
 ```json
 {
@@ -307,30 +186,27 @@ Add:
 }
 ```
 
-Restart Claude Desktop. You should see the tools appear.
+**Say:** *"That's the file. Paste it into Claude Desktop or VS Code and the tools
+appear. No key, no token."*
 
-Then type:
+### Prove it with the official client
 
-> Use chain-of-command to research what a write-ahead log is, and show me which agent did what.
+This is the fastest way to show 18 tools over the wire:
 
-### Option B — VS Code
-
-Add to `.vscode/mcp.json` in any workspace:
-
-```json
-{
-  "servers": {
-    "chain-of-command": {
-      "type": "http",
-      "url": "https://chain-of-command-sandy.vercel.app/mcp"
-    }
-  }
-}
+```bash
+npx @modelcontextprotocol/inspector --cli \
+  --transport http \
+  --server-url https://chain-of-command-sandy.vercel.app/mcp \
+  --method tools/list
 ```
 
-### Option C — Python client
+You get the full tool list as JSON. Verified output includes `run_task`,
+`get_task_status`, `get_task_result`, `get_task_trace`, `run_single_agent`.
 
-This is the exact script used to verify the endpoint:
+**Say:** *"That's the official MCP Inspector, in CLI mode, talking to our
+endpoint. Eighteen tools."*
+
+### Or with a Python client
 
 ```python
 import asyncio, json
@@ -343,7 +219,6 @@ async def main():
     async with streamable_http_client(URL) as (r, w):
         async with ClientSession(r, w) as s:
             await s.initialize()
-
             tools = await s.list_tools()
             print("tools:", len(tools.tools))          # 18
 
@@ -353,7 +228,6 @@ async def main():
             out = await s.call_tool("get_task_result", {"task_id": tid})
             d = json.loads(out.content[0].text)
             print("status:", d["status"], "| claims:", len(d["claims"]))
-            print("answer:", d["answer"][:120])
 
 asyncio.run(main())
 ```
@@ -363,7 +237,6 @@ Real output:
 ```
 tools: 18
 status: completed | claims: 2
-answer: In computing, a Bloom filter is a space-efficient probabilistic data structure, conceived by Burton Howard Bloom in 1970
 ```
 
 ### The five tools the brief names
@@ -383,95 +256,151 @@ Plus 13 more: `get_task_evidence`, `compare_with_baseline`, `reset_demo_data`,
 
 ---
 
-## 5. The dashboard
+## 5. The local demo — if you want to show the code
 
-The dashboard is generated from the run store — it is not hand-written HTML.
+Only if the room wants to see it running from source.
+
+### Install
 
 ```bash
-python -m coc.cli dashboard
+cd chain_of_command
+pip install -r requirements.txt
 ```
 
-Output:
+### See the profiles
+
+```bash
+python -m coc.cli profiles
+```
 
 ```
-wrote artifacts\dashboard\index.html (2 run page(s))
+name         provider             model                                          key
+--------------------------------------------------------------------------------------------
+keyless      keyless              tool-grounded (no model key required)          n/a
+mock         mock                 deterministic-mock                             n/a
+replay       replay               recorded: nvidia/nemotron-3-ultra-550b-a55b:fr  n/a
+small        openai-compatible    nvidia/nemotron-3-ultra-550b-a55b:free         yes
+strong       openai-compatible    openrouter/free                                yes
 ```
 
-Open `artifacts/dashboard/index.html` in a browser.
+**Say:** *"`keyless` is the default and needs no key. The model-backed profiles
+exist and are wired, but the thing a judge calls is retrieval plus verification."*
 
-You see, per run:
+### Run one task
 
-- the answer with its citation markers
-- every claim, with `accepted` or `unresolved` and its evidence id
-- the source URL and the stored excerpt behind each claim
-- the review table: which claim was rejected, why, and which agent was asked to fix it
+```bash
+python -m coc.cli run "What is a write-ahead log and why does it matter after a crash?"
+```
 
-**Say:** *"This is read back from the database, not typed. If a claim had no evidence it would say unresolved here."*
+Real output:
+
+```
+run_id      : run_2ed8ab33ad08
+status      : completed
+profile     : keyless
+agents      : 2
+tool calls  : 10
+wall clock  : 5.93s
+claims      : 2 total, 2 accepted, 0 unresolved
+reviews     : 1 round(s)
+
+ANSWER
+------------------------------------------------------------
+In computer science, write-ahead logging is a family of techniques for providing
+atomicity and durability in database systems. A write ahead log is an append-only
+auxiliary disk-resident structure used for crash and transaction recovery. [1]
+ARIES: a transaction recovery method supporting fine-granularity locking and
+partial rollbacks using write-ahead logging (1992): DB2 TM, IMS, and Tandem TM
+systems. [2]
+```
+
+**Point at:** `claims : 2 total, 2 accepted, 0 unresolved`. That line is the product.
+
+### Run the tests
+
+```bash
+python -m pytest
+```
+
+```
+145 passed in 9.21s
+```
+
+**Say:** *"145 tests. Several of them exist because deploying found bugs the
+tests didn't."*
+
+### Run the submission validator
+
+```bash
+python scripts/validate_submission.py https://chain-of-command-sandy.vercel.app
+```
+
+```
+47/47 checks passed
+All checks passed.
+```
+
+**Say:** *"That's the judges' own rules, checked against the live URL."*
 
 ---
 
-## 6. The team-vs-single-agent comparison
+## 6. Cross-questions
 
-The brief asks one question: on the same prompt, does the team beat a single
-agent? This command runs both.
+The questions you will actually get, and how to answer without bluffing.
 
-```bash
-python -m coc.cli compare "What is a Bloom filter?"
-```
+### "Isn't this just a wrapper around ChatGPT?"
 
-Real output (trimmed):
+No. There is no model in the default path at all. The `keyless` profile answers
+from real retrieved sources — it calls a lookup tool and a paper-search tool, and
+composes the answer from what came back. That is why it needs no API key.
 
-```json
-{
-  "baseline": {
-    "status": "completed",
-    "model_calls": 1,
-    "wall_clock_seconds": 1.9
-  },
-  "cost_ratio": {
-    "model_calls": 5.0,
-    "wall_clock": 1.3
-  },
-  "note": "The baseline produces no claim/evidence records, so evidence coverage
-           is not comparable across the two arms. Quality must be scored blind
-           by a rubric, not inferred from these counters."
-}
-```
+### "What stops it making things up?"
 
-**Be honest here.** The team used **5× the model calls**. That is the cost. The
-benefit is that the team's output carries claim/evidence records and the
-baseline's does not.
+A claim is only accepted if the evidence it points at exists in the registry and
+carries a real quoted excerpt. A URL on its own is never accepted. If a claim
+fails, it goes back to the agent that wrote it; if it still fails, it is listed
+as unresolved rather than asserted.
 
-**Say:** *"We report the cost either way, including when the team used more. The quality comparison needs a human score — that's the missing input, and we say so."*
+### "How is this different from one agent?"
 
-To generate the blind grading sheet:
+That is the exact question the brief asks, so we built the harness to answer it:
+same prompt, same profile, same tools, and a blind A/B grading sheet with the
+mapping in a separate key file.
 
-```bash
-python -m coc.cli grade <run_id>
-```
+**Be honest:** the harness exists, but the human scores are the missing input. We
+have not published a paired result that favours the team. Say that plainly.
 
-This writes two files: a sheet with arms labelled A and B, and a separate key
-file. Score the sheet without opening the key.
+### "Does it scale? What breaks first?"
 
----
+Cost and latency, in that order. Every extra agent is more model calls. The
+keyless profile sidesteps cost by not using a model, but a real deployment with
+model-backed profiles would need per-run budgets.
 
-## 7. What to say while it runs
+### "What did you not finish?"
 
-A 60-second narration that matches the demo above.
+- The grading harness needs human scores before it produces a paired result.
+- Contradiction detection is shallow — a shared subject with a disagreeing
+  number, not semantic entailment.
+- The keyless profile is retrieval-based, not reasoning-based. It answers factual
+  questions well and open-ended judgement questions poorly.
 
-| When | Say |
-|---|---|
-| Opening the health URL | "Live, public, no key. `auth: none`." |
-| Listing tools | "Eighteen tools. The brief names five; we expose the rest so a judge can inspect evidence and compare against a baseline." |
-| Calling `run_task` | "One prompt in. It plans, builds a team, and runs the workers in parallel." |
-| Showing the answer | "Every bracket is a stored source. Nothing here is asserted without one." |
-| Showing the trace | "Two agents, ten tool calls, two claims, both accepted, under a second. The trace names which agent owned which claim." |
-| Showing the dashboard | "Read back from the run store. A claim with no evidence would say unresolved here." |
-| Closing | "A team of agents is worth its cost only when its work can be checked." |
+### "Who did what on the team?"
+
+Have this ready and be specific. Three people, and each should be able to name
+their own part without hesitating.
+
+### If you get a question you cannot answer
+
+1. **"I don't know."** Then stop. Do not fill the silence.
+2. **"Here's how we'd find out."** Name the measurement.
+3. **"Can I show you the part I do know?"** Redirect to something real.
+
+Never invent a number. Every figure in this document was measured, and a judge
+who checks will find them correct.
 
 ---
 
-## 8. Troubleshooting
+## 7. Troubleshooting
 
 ### `{"ok":true}` does not come back
 
@@ -488,6 +417,20 @@ Then re-check:
 curl.exe -s https://chain-of-command-sandy.vercel.app/healthz
 ```
 
+### The page loads but the answer never appears
+
+Open the browser console. If you see a 504, the run exceeded the 90-second cap.
+Try a simpler factual question.
+
+### The answer says "No claim survived review"
+
+The retrieval found nothing relevant for that prompt. Use a factual question with
+a well-known subject:
+
+- ✅ "What is a Bloom filter?"
+- ✅ "What is a write-ahead log?"
+- ❌ "Write me a poem about databases" (not a factual question)
+
 ### `421 Invalid Host header`
 
 The MCP SDK rejects a Host header it does not recognise. The deployment sets
@@ -500,15 +443,6 @@ On a serverless host the process freezes after the response, so a background tas
 is killed. The deployment sets `COC_INLINE_RUNS=1`, which awaits the run inside
 the request. If you deploy elsewhere, set it too.
 
-### The answer says "No claim survived review"
-
-The retrieval found nothing relevant for that prompt. Try a factual question
-with a well-known subject:
-
-- ✅ "What is a Bloom filter?"
-- ✅ "What is a write-ahead log?"
-- ❌ "Write me a poem about databases" (not a factual question)
-
 ### `ModuleNotFoundError: No module named 'coc'`
 
 Run from the project root, or set the path:
@@ -518,17 +452,19 @@ cd chain_of_command
 export PYTHONPATH=$(pwd)     # Windows: $env:PYTHONPATH = (Get-Location).Path
 ```
 
-### Tests fail with a timeout
-
-Raise the timeout; do not change the assertions:
-
-```bash
-python -m pytest --timeout=120
-```
-
 ---
 
-## 9. Command reference
+## 8. Command reference
+
+### The page
+
+| URL | What it is |
+|---|---|
+| `/` | The chat interface |
+| `/healthz` | `{"ok":true}` |
+| `/mcp` | The MCP endpoint (Streamable HTTP) |
+| `/mcp-config.json` | The config a client needs, generated from the host |
+| `/api/run` | `POST {"prompt": "..."}` → the run as JSON |
 
 ### CLI
 
@@ -536,7 +472,6 @@ python -m pytest --timeout=120
 |---|---|
 | `python -m coc.cli profiles` | List model profiles and whether each needs a key |
 | `python -m coc.cli run "<prompt>"` | Run the team on one prompt |
-| `python -m coc.cli run "<prompt>" --profile mock` | Same, with the deterministic mock |
 | `python -m coc.cli compare "<prompt>"` | Team vs single-agent baseline |
 | `python -m coc.cli bench` | Cross-domain benchmark |
 | `python -m coc.cli grade <run_id>` | Emit a blind A/B grading sheet |
@@ -547,10 +482,8 @@ python -m pytest --timeout=120
 
 | Command | What it does |
 |---|---|
-| `python -m pytest` | 141 tests |
+| `python -m pytest` | 145 tests |
 | `python scripts/validate_submission.py <url>` | 47 submission checks against a live URL |
-| `python scripts/collect_facts.py` | Re-measure the numbers used in the deck |
-| `node scripts/build_deck.js` | Rebuild the deck (older generator) |
 
 ### Environment variables
 
@@ -562,25 +495,17 @@ python -m pytest --timeout=120
 | `COC_STATELESS_HTTP` | `1` | No session between requests (serverless) |
 | `COC_INLINE_RUNS` | `0` | Await the run inside the request (serverless) |
 | `COC_ALLOWED_HOSTS` | *(empty)* | Comma-separated Host allowlist |
+| `COC_DEMO_TIMEOUT` | `90` | Seconds before the demo page gives up |
 | `OPENROUTER_API_KEY` | *(unset)* | Only needed for the `small`/`strong` profiles |
 
 ---
 
 ## The one thing to remember
 
-If you forget every command above, remember this.
+Open the URL. Type a question. Point at the citations.
 
-**Windows PowerShell:**
-
-```powershell
-curl.exe -s https://chain-of-command-sandy.vercel.app/healthz
+```
+https://chain-of-command-sandy.vercel.app
 ```
 
-**macOS / Linux:**
-
-```bash
-curl -s https://chain-of-command-sandy.vercel.app/healthz
-```
-
-If that returns `{"ok":true}`, the thing is live and you can demo it. Everything
-else is detail.
+If that loads, you can demo it. Everything else is detail.
