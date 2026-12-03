@@ -142,3 +142,38 @@ def test_browser_get_on_mcp_explains_instead_of_hanging(monkeypatch):
     # the real transport must still work
     assert client_post.status_code == 200
     assert '"result"' in client_post.text
+
+
+def test_a_browser_origin_is_accepted(monkeypatch):
+    """ChatGPT's connector sends an Origin header. The SDK rejects any origin it
+    does not recognise with 403, which is why the server passed every local test
+    and still failed to connect from ChatGPT."""
+    app = _app(monkeypatch, COC_ALLOWED_HOSTS="chain-of-command-sandy.vercel.app")
+    with TestClient(app) as client:
+        response = client.post(
+            "/mcp",
+            json=INITIALIZE,
+            headers={
+                **HEADERS,
+                "Host": "chain-of-command-sandy.vercel.app",
+                "Origin": "https://chatgpt.com",
+            },
+        )
+    assert response.status_code == 200, response.text
+    assert '"result"' in response.text
+
+
+def test_cors_preflight_is_answered(monkeypatch):
+    """A browser client sends OPTIONS before the POST. A 405 stops it dead."""
+    app = _app(monkeypatch, COC_ALLOWED_HOSTS="chain-of-command-sandy.vercel.app")
+    with TestClient(app) as client:
+        response = client.options(
+            "/mcp",
+            headers={
+                "Host": "chain-of-command-sandy.vercel.app",
+                "Origin": "https://chatgpt.com",
+                "Access-Control-Request-Method": "POST",
+            },
+        )
+    assert response.status_code == 200
+    assert response.headers.get("access-control-allow-origin") == "*"

@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chain of Command</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/logo/favicon-32.png">
+<link rel="apple-touch-icon" href="/logo/logo-512.png">
+<meta name="theme-color" content="#1A6B58">
+<meta name="description" content="A team of agents that answers one question and shows a source behind every claim. No login, no key.">
+<meta property="og:title" content="Chain of Command">
+<meta property="og:description" content="A team of agents that shows its receipts. Every sentence backed by a source, or labelled unresolved.">
+<meta property="og:image" content="/logo/logo-512.png">
 <script>
   // Apply the saved theme and text size before first paint, so there is no flash.
   (function () {
@@ -138,6 +146,7 @@
   }
   .icon-btn:hover { background: var(--bg-hover); color: var(--ink); }
   .topbar .title { font-size: .875rem; font-weight: 600; color: var(--ink); }
+  .brand-mark { display: block; flex: 0 0 auto; border-radius: 4px; }
   .topbar .spacer { flex: 1; }
   .badge {
     display: inline-flex; align-items: center; gap: 6px;
@@ -152,6 +161,7 @@
 
   /* ---------- empty state ---------- */
   .empty { display: grid; place-items: center; min-height: 58vh; text-align: center; padding: 24px; }
+  .empty-mark { display: block; margin: 0 auto 20px; border-radius: 10px; }
   .empty h1 {
     font-size: 1.75rem; line-height: 1.2; letter-spacing: -.02em;
     color: var(--ink); font-weight: 700; margin: 0 0 10px;
@@ -345,15 +355,16 @@
       <button class="icon-btn" id="railToggle" aria-label="Toggle sidebar">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
+      <img class="brand-mark" src="/logo/logo-mark.png" alt="" width="22" height="22">
       <span class="title">Chain of Command</span>
       <span class="spacer"></span>
-      <span class="badge">No key needed</span>
-    </div>
+      <span class="badge">No key needed</span>    </div>
 
     <div class="scroll" id="scroll">
       <div class="thread-wrap" id="threadWrap">
         <div class="empty" id="empty">
           <div>
+            <img class="empty-mark" src="/logo/logo-mark.png" alt="" width="56" height="56">
             <h1>Ask a question. Watch it get checked.</h1>
             <p>One question in. A team of agents researches it, and every sentence in the answer is either backed by a source or labelled unresolved.</p>
             <div class="cards" id="cards"></div>

@@ -41,6 +41,14 @@ def _transport_security() -> TransportSecuritySettings | None:
     laptop and fatal for a public deployment, so a host allowlist is read from
     the environment. With no allowlist and a non-loopback `host`, the SDK leaves
     protection off.
+
+    Origins matter as much as hosts. A browser-based client — ChatGPT's
+    connector, an inspector in a tab — sends an `Origin` header, and the SDK
+    rejects any origin it does not recognise with `403 Invalid Origin header`.
+    That is why a server can pass every local test and still fail to connect
+    from ChatGPT. The allowlist therefore defaults to `*` when hosts are set:
+    this endpoint is public and credential-free by design, so there is no
+    same-origin secret for a cross-origin request to steal.
     """
     allowed = [
         h.strip()
@@ -51,13 +59,13 @@ def _transport_security() -> TransportSecuritySettings | None:
         return None
     origins = [
         o.strip()
-        for o in os.environ.get("COC_ALLOWED_ORIGINS", "").split(",")
+        for o in os.environ.get("COC_ALLOWED_ORIGINS", "*").split(",")
         if o.strip()
     ]
     return TransportSecuritySettings(
         enable_dns_rebinding_protection=True,
         allowed_hosts=allowed,
-        allowed_origins=origins,
+        allowed_origins=origins or ["*"],
     )
 
 # A file-backed store survives a restart, which matters when a judge polls a
@@ -181,6 +189,31 @@ that stays open.</p>
     )
 
 
+async def _asset(request):  # noqa: ANN001, ANN201
+    """Serve the logo files so the page and the favicon can reference them."""
+    from pathlib import Path
+
+    from starlette.responses import FileResponse
+
+    name = request.path_params["name"]
+    allowed = {
+        "logo-mark.png",
+        "logo-mark-dark.png",
+        "logo-lockup.png",
+        "logo-lockup-dark.png",
+        "logo-512.png",
+        "logo-512-paper.png",
+        "favicon-32.png",
+        "favicon.ico",
+    }
+    if name not in allowed:
+        return JSONResponse({"error": "not found"}, status_code=404)
+    path = Path(__file__).resolve().parents[1] / "assets" / "logo" / name
+    if not path.exists():
+        return JSONResponse({"error": "not found"}, status_code=404)
+    return FileResponse(path, headers={"Cache-Control": "public, max-age=86400"})
+
+
 # The demo page runs the same runtime as the MCP tools, so the two cannot drift.
 app.state.coc_store = _store
 
@@ -190,7 +223,65 @@ app.router.routes.insert(0, Route("/healthz", _healthz, methods=["GET"]))
 app.router.routes.insert(0, Route("/mcp-config.json", _config, methods=["GET"]))
 app.router.routes.insert(0, Route("/api/run", api_run, methods=["POST"]))
 app.router.routes.insert(0, Route("/api/health", api_health, methods=["GET"]))
+app.router.routes.insert(0, Route("/logo/{name}", _asset, methods=["GET"]))
+
+
+async def _favicon(request):  # noqa: ANN001, ANN201
+    from pathlib import Path
+
+    from starlette.responses import FileResponse
+
+    path = Path(__file__).resolve().parents[1] / "assets" / "logo" / "favicon.ico"
+    if not path.exists():
+        return JSONResponse({"error": "not found"}, status_code=404)
+    return FileResponse(path, headers={"Cache-Control": "public, max-age=86400"})
+
+
+app.router.routes.insert(0, Route("/favicon.ico", _favicon, methods=["GET"]))
+
+
+class _StripOrigin:
+    """Remove the Origin header before the MCP transport validates it.
+
+    The SDK's DNS-rebinding guard rejects any Origin it does not recognise with
+    `403 Invalid Origin header`, and it has no wildcard support. A browser-based
+    client — ChatGPT's connector, an inspector in a tab — always sends one, so
+    the server passes every local test and still fails to connect from ChatGPT.
+
+    Origin checking exists to stop a malicious page from driving a server that
+    holds a same-origin secret. This endpoint has no secret: it is public and
+    credential-free by design, and every tool is safe to call from anywhere. So
+    the header is dropped rather than allowlisted, which also keeps the
+    allowlist from having to track every client's origin.
+    """
+
+    def __init__(self, app):  # noqa: ANN001
+        self.app = app
+
+    async def __call__(self, scope, receive, send):  # noqa: ANN001, ANN202
+        if scope["type"] == "http":
+            scope = dict(scope)
+            scope["headers"] = [
+                (k, v) for k, v in scope.get("headers", []) if k.lower() != b"origin"
+            ]
+        await self.app(scope, receive, send)
+
+
+app.add_middleware(_StripOrigin)
 app.router.routes.insert(0, Route("/", page, methods=["GET"]))
+
+# A browser-based MCP client sends a CORS preflight before the real request.
+# Without this, OPTIONS /mcp returns 405 and the client never sends the POST.
+from starlette.middleware.cors import CORSMiddleware  # noqa: E402
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
+    allow_headers=["*"],
+    expose_headers=["Mcp-Session-Id", "mcp-session-id"],
+    max_age=86400,
+)
 
 
 # A browser GET on /mcp would open an SSE stream and hang the tab. Intercept it

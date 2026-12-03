@@ -1,7 +1,20 @@
-# Chain of Command
+<p align="center">
+  <img src="assets/logo/logo-lockup.png" alt="Chain of Command" width="420">
+</p>
+
+<p align="center">
+  <a href="https://chain-of-command-sandy.vercel.app"><img alt="Live demo" src="https://img.shields.io/badge/live-demo-1A6B58"></a>
+  <a href="https://chain-of-command-sandy.vercel.app/mcp"><img alt="MCP endpoint" src="https://img.shields.io/badge/MCP-no%20key%20needed-1A6B58"></a>
+  <img alt="Tests" src="https://img.shields.io/badge/tests-148%20passing-1A6B58">
+  <img alt="Tools" src="https://img.shields.io/badge/MCP%20tools-19-1A6B58">
+</p>
 
 A self-assembling team of agents that answers one prompt and shows what each
 claim rests on. Built for SEED Hackathon 2026, Brief 02: Multi-Agent Systems.
+
+**Try it now:** [chain-of-command-sandy.vercel.app](https://chain-of-command-sandy.vercel.app)
+— type a question, get an answer with a source behind every sentence. No login,
+no key.
 
 **Submission status:** see [SUBMISSION.md](SUBMISSION.md) for the four required
 items and exactly what remains. Validate at any time with:
@@ -147,11 +160,16 @@ python -m coc.cli serve --transport stdio
 
 ### Tools
 
+**Start here.** `ask` returns the finished answer, its claims, the evidence
+behind each claim, and the team — in one call. A client that calls one tool and
+stops still gets something usable.
+
 | Tool | Purpose |
 |---|---|
-| `run_task(prompt, profile, ...)` | Hand the team one task, get a task id |
+| `ask(prompt, profile, ...)` | **One call: answer, claims, evidence, team** |
+| `run_task(prompt, profile, ...)` | Same payload. The brief's tool name. |
 | `get_task_status(task_id)` | Poll stage, progress, errors |
-| `get_task_result(task_id)` | Answer, claims, metrics |
+| `get_task_result(task_id)` | Answer, claims, evidence, metrics |
 | `get_task_trace(task_id)` | Which agent did what, and every review issue |
 | `run_single_agent(prompt)` | The single-agent baseline to compare against |
 | `get_task_evidence(task_id, claim_id)` | Evidence behind a claim |
@@ -164,7 +182,7 @@ python -m coc.cli serve --transport stdio
 | `list_tools_available()` | The allowlisted tool surface |
 
 Aliases (`run_team_task`, `get_run_status`, `get_run_report`, `get_run_evidence`,
-`cancel_run`) are kept for the earlier names.
+`cancel_run`) are kept for the earlier names. **19 tools in total.**
 
 ## Tools workers may call
 
