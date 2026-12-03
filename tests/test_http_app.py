@@ -127,3 +127,18 @@ def test_demo_api_rejects_an_empty_prompt(monkeypatch):
         response = client.post("/api/run", json={"prompt": "   "})
     assert response.status_code == 400
     assert "prompt is required" in response.json()["error"]
+
+
+def test_browser_get_on_mcp_explains_instead_of_hanging(monkeypatch):
+    """A browser GET on /mcp opens an SSE stream and hangs the tab. It must
+    answer with an explanation instead, while a real client still passes."""
+    app = _app(monkeypatch, COC_ALLOWED_HOSTS="")
+    with TestClient(app) as client:
+        browser = client.get("/mcp", headers={"Accept": "text/html"})
+        client_post = client.post("/mcp", json=INITIALIZE, headers=HEADERS)
+    assert browser.status_code == 200
+    assert "This is an MCP endpoint" in browser.text
+    assert "/mcp-config.json" in browser.text
+    # the real transport must still work
+    assert client_post.status_code == 200
+    assert '"result"' in client_post.text

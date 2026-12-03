@@ -271,3 +271,36 @@ async def test_inline_runs_complete_before_returning(monkeypatch):
     result = await call(server, "get_task_result", task_id=started["task_id"])
     assert result["status"] == "completed"
     assert result["answer"].strip()
+
+
+async def test_ask_returns_a_usable_answer_in_one_call(monkeypatch):
+    """A client that calls one tool and stops must still get an answer.
+
+    ChatGPT called run_task once, saw only a task id, and answered from its own
+    knowledge instead. The tool now returns the finished answer, its claims and
+    the evidence behind each claim, so one call is enough.
+    """
+    monkeypatch.setenv("COC_INLINE_RUNS", "1")
+    store = RunStore(":memory:")
+    server = build_server(store)
+
+    payload = await call(server, "ask", prompt="What is a Bloom filter?")
+
+    assert payload["status"] == "completed"
+    assert payload["answer"].strip()
+    assert payload["claims"], "a usable answer must carry its claims"
+    assert payload["claims"][0]["evidence"], "each claim must carry its evidence"
+    assert payload["agents"], "the team must be reported"
+
+
+async def test_run_task_also_returns_the_answer(monkeypatch):
+    """run_task is the name the brief uses, so it must be just as usable."""
+    monkeypatch.setenv("COC_INLINE_RUNS", "1")
+    store = RunStore(":memory:")
+    server = build_server(store)
+
+    payload = await call(server, "run_task", prompt="What is a Bloom filter?")
+
+    assert payload["status"] == "completed"
+    assert payload["answer"].strip()
+    assert payload["claims"]

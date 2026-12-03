@@ -25,20 +25,78 @@ from .runtime import RunLimits, TeamRuntime
 from .store import RunStore
 from .tools import ToolBox, tool_manifest
 
-INSTRUCTIONS = """Chain of Command runs a self-assembling team of agents.
+INSTRUCTIONS = """Chain of Command answers a question with a team of agents, and shows
+the evidence behind every sentence.
 
-Quick start:
+USE THIS TOOL WHENEVER the user asks a factual or research question. Do not
+answer from your own knowledge first — call `ask` and use what it returns.
+
+The fastest path is one call:
+
+    ask(prompt="What is a Bloom filter?")
+
+It returns the finished answer, its claims, the evidence behind each claim, and
+the team that produced it. That is everything you need to reply.
+
+If you prefer the explicit steps:
 1. run_task(prompt) -> task_id
-2. get_task_status(task_id) until status is completed or failed
-3. get_task_result(task_id) for the answer, claims and metrics
-4. get_task_trace(task_id) to see which agent did what
-5. run_single_agent(prompt) for the single-agent baseline to compare against
+2. get_task_result(task_id) for the answer, claims and metrics
+3. get_task_trace(task_id) to see which agent did what
+4. run_single_agent(prompt) for the single-agent baseline to compare against
 
 Every material claim in a result is either backed by stored evidence or listed
 as unresolved. Nothing is asserted without support.
 
 No key is needed. The default profile answers from real retrieved sources.
 """
+
+
+def _result_payload(run_store: RunStore, task_id: str, profile_obj=None) -> dict[str, Any]:
+    """The finished answer, its claims, and the evidence behind each claim.
+
+    This is what a client actually needs to reply to a user, so it is returned
+    by `run_task` and `ask` directly. A client that calls one tool and stops
+    still gets a usable answer; a client that wants the full trace can ask for
+    it separately.
+    """
+    result = _require(run_store, task_id)
+    index = result.evidence_index()
+    return {
+        "task_id": result.run_id,
+        "status": result.status.value,
+        "profile": result.model_profile,
+        "answer": result.answer,
+        "claims": [
+            {
+                "claim_id": c.claim_id,
+                "text": c.text,
+                "type": c.claim_type.value,
+                "status": c.status.value,
+                "evidence": [
+                    {
+                        "source": index[eid].source_ref,
+                        "excerpt": index[eid].excerpt[:400],
+                    }
+                    for eid in c.evidence_ids
+                    if eid in index
+                ],
+                "revision": c.revision,
+            }
+            for c in result.claims
+        ],
+        "agents": [
+            {
+                "role": spec.role,
+                "capability": spec.capability,
+                "claims": sum(
+                    1 for c in result.claims if c.originating_agent == spec.agent_id
+                ),
+            }
+            for spec in result.agents
+        ],
+        "metrics": result.metrics.model_dump(),
+        "error": result.error,
+    }
 
 
 def build_server(store: RunStore | None = None) -> MCPServer:
@@ -100,14 +158,7 @@ def build_server(store: RunStore | None = None) -> MCPServer:
 
         if inline_runs:
             await _work()
-            return {
-                "task_id": run_id,
-                "run_id": run_id,
-                "status": RunStatus.COMPLETED.value,
-                "profile": profile_obj.name,
-                "model": profile_obj.model,
-                "next": f"get_task_result('{run_id}')",
-            }
+            return _result_payload(run_store, run_id, profile_obj)
 
         task = asyncio.create_task(_work())
         tasks[run_id] = task
@@ -146,8 +197,26 @@ def build_server(store: RunStore | None = None) -> MCPServer:
     # ---- run a task -------------------------------------------------
     @server.tool(
         description=(
-            "Hand one task to the agent team. Returns a task id immediately; "
-            "poll get_task_status for the result."
+            "Answer a factual or research question with a team of agents. "
+            "Returns the finished answer, its claims, and the evidence behind "
+            "each claim in one call. Use this whenever the user asks a question."
+        )
+    )
+    async def ask(
+        prompt: str,
+        profile: str = "",
+        max_workers: int = 4,
+        max_review_rounds: int = 2,
+        use_tools: bool = True,
+    ) -> dict[str, Any]:
+        return await _start_run(
+            prompt, profile, max_workers, max_review_rounds, False, use_tools
+        )
+
+    @server.tool(
+        description=(
+            "Hand one task to the agent team. Returns the finished answer, its "
+            "claims and the evidence in one call. Alias of ask."
         )
     )
     async def run_task(
@@ -204,26 +273,7 @@ def build_server(store: RunStore | None = None) -> MCPServer:
     # ---- result -----------------------------------------------------
     @server.tool(description="Fetch the final answer, its claims and the metrics.")
     async def get_task_result(task_id: str) -> dict[str, Any]:
-        result = _require(run_store, task_id)
-        return {
-            "task_id": result.run_id,
-            "status": result.status.value,
-            "profile": result.model_profile,
-            "answer": result.answer,
-            "claims": [
-                {
-                    "claim_id": c.claim_id,
-                    "text": c.text,
-                    "type": c.claim_type.value,
-                    "status": c.status.value,
-                    "evidence_ids": c.evidence_ids,
-                    "revision": c.revision,
-                }
-                for c in result.claims
-            ],
-            "metrics": result.metrics.model_dump(),
-            "error": result.error,
-        }
+        return _result_payload(run_store, task_id)
 
     @server.tool(description="Alias of get_task_result.")
     async def get_run_report(run_id: str) -> dict[str, Any]:
