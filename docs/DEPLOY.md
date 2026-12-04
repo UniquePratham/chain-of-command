@@ -124,7 +124,7 @@ npx @modelcontextprotocol/inspector
 ```
 
 Choose **Streamable HTTP**, paste `https://your-url/mcp`, connect. You should see
-18 tools.
+19 tools.
 
 ---
 

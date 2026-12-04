@@ -117,8 +117,8 @@ claims accepted               : 3
 claims unresolved             : 0
 evidence records              : 3
 model calls                   : 6
-tool calls                    : 0 (keyless profile answers from lookup)
-tests passing                 : 129
+tool calls                    : 10
+tests passing                 : 150
 submission checks passing     : 47/47
 ```
 
@@ -151,7 +151,7 @@ work can be checked.
 | 1:00 | Cut to the dashboard: claim, DOI, excerpt |
 | 1:40 | Show the review table and one rejected claim |
 | 2:10 | Terminal: `python -m coc.cli compare "..."` — show the cost ratio |
-| 2:40 | MCP Inspector connected to the public URL, 18 tools listed |
+| 2:40 | MCP Inspector connected to the public URL, 19 tools listed |
 | 2:55 | Close on the one sentence |
 
 Record at 1080p. Keep the terminal font large enough to read on a laptop.

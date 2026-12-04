@@ -44,7 +44,7 @@ Say this. Do not read it word for word — learn the shape.
 > gets sent back to the agent that wrote it.
 >
 > **[0:48 — the close]**
-> It runs as a public MCP endpoint — no key, no login. Eighteen tools, one
+> It runs as a public MCP endpoint — no key, no login. Nineteen tools, one
 > hundred and forty-one tests. A team of agents is only worth its cost when its
 > work can be checked.
 
@@ -110,8 +110,8 @@ wall clock       : 0.75 s
 
 | Number | What it means |
 |---|---|
-| **18** | MCP tools exposed on the public endpoint |
-| **141** | automated tests passing |
+| **19** | MCP tools exposed on the public endpoint |
+| **150** | automated tests passing |
 | **47/47** | submission checks passing against the live URL |
 | **0** | credentials a judge needs to call it |
 | **~1 s** | time for a full team run on the live endpoint |
@@ -192,7 +192,7 @@ the interface is narrow enough to swap for Postgres.
 
 Because the brief requires a public MCP endpoint, and because it is the right
 shape: any assistant that speaks MCP can use this team without writing
-integration code. The judge connects with the standard client and gets 18 tools.
+integration code. The judge connects with the standard client and gets 19 tools.
 
 ### "What did you not finish?"
 

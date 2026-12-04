@@ -12,7 +12,7 @@ Team #29 Utopians - Chain of Command.
 
 What we built: a self-assembling agent team behind one MCP endpoint. A planner splits a question into roles, workers run concurrently, and every claim must cite a retrieved source before it reaches the answer. Claims that fail review get repaired, not dropped.
 
-Status: 129 tests, 18 MCP tools, public keyless endpoint, Docker image.
+Status: 150 tests, 19 MCP tools, public keyless endpoint, Docker image.
 
 What we want in 30 minutes:
 
@@ -45,8 +45,8 @@ The mentor is a working engineer at Dell finishing an MS in CS. That combination
 
 | Claim | Verified by |
 |---|---|
-| 129 tests | `python -m pytest` → `129 passed in 4.51s` |
-| 18 MCP tools | `build_server().list_tools()` → 18; matches `artifacts/facts.json` |
+| 150 tests | `python -m pytest` → `150 passed in 13.75s` |
+| 19 MCP tools | `build_server().list_tools()` → 19; matches `artifacts/facts.json` |
 | 4 weighted rubric dimensions | `coc/grading.py` → `RUBRIC` weights 0.35 / 0.25 / 0.25 / 0.15 |
 | Benchmark is 5 prompts | `artifacts/benchmark_results.json` → `len(runs) == 5` |
 | Public keyless endpoint | `coc/keyless.py` + `profiles.json` default profile |

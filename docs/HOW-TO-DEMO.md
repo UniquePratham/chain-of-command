@@ -258,7 +258,7 @@ https://chain-of-command-sandy.vercel.app/mcp
 ```
 
 The message log on the right records `TOOLS/LIST → OK`. Click the **Tools** tab
-and all 18 tools are listed, including the five the brief names.
+and all 19 tools are listed, including the five the brief names.
 
 **Say:** *"That's the official MCP Inspector. I imported the config file the
 portal asks for, and it connected with no URL typed and no credential."*
@@ -282,7 +282,7 @@ npx @modelcontextprotocol/inspector --cli \
 You get the full tool list as JSON. Verified output includes `run_task`,
 `get_task_status`, `get_task_result`, `get_task_trace`, `run_single_agent`.
 
-**Say:** *"Same server, same 18 tools, one command."*
+**Say:** *"Same server, same 19 tools, one command."*
 
 ### Path C — a Python client
 
@@ -298,7 +298,7 @@ async def main():
         async with ClientSession(r, w) as s:
             await s.initialize()
             tools = await s.list_tools()
-            print("tools:", len(tools.tools))          # 18
+            print("tools:", len(tools.tools))          # 19
 
             res = await s.call_tool("run_task", {"prompt": "What is a Bloom filter?"})
             tid = json.loads(res.content[0].text)["task_id"]
@@ -313,7 +313,7 @@ asyncio.run(main())
 Real output:
 
 ```
-tools: 18
+tools: 19
 status: completed | claims: 2
 ```
 

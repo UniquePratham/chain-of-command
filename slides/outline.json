@@ -105,12 +105,12 @@
       "subtitle": "Keyless profile: real retrieved sources, no model key",
       "facts": [
         {
-          "value": 18,
+          "value": 19,
           "label": "MCP tools",
           "detail": "Public, no login, no token"
         },
         {
-          "value": 141,
+          "value": 150,
           "label": "tests passing",
           "detail": "Including the deployment defects"
         },
