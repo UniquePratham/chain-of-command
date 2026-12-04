@@ -197,6 +197,32 @@ https://chain-of-command-sandy.vercel.app/mcp-config.json
 **Say:** *"That's the file. Paste it into Claude Desktop or VS Code and the tools
 appear. No key, no token."*
 
+### It works with any client
+
+The endpoint is not tuned to one provider. Verified against the behaviours each
+client actually uses:
+
+| Client | What it sends | Result |
+|---|---|---|
+| **ChatGPT** connector | `Origin: https://chatgpt.com` + CORS preflight | 200 |
+| **Claude Desktop** | `Accept: text/event-stream` | 200, streams |
+| **DeepSeek / OpenAI-compatible** | `Accept: application/json` only | 200, JSON |
+| **VS Code / Cline / Cursor** | both types, no session id | 200, 19 tools |
+| **MCP Inspector** | both types, session id | 200 |
+
+Protocol versions `2024-11-05`, `2025-03-26`, `2025-06-18` and `2025-11-25` all
+negotiate. The server is stateless, so no session id is required.
+
+Run the check yourself:
+
+```bash
+python scripts/probe_clients.py
+# 16/16 client behaviours passed
+```
+
+**Say:** *"It works with ChatGPT, Claude, DeepSeek and anything else that speaks
+MCP. That's sixteen client behaviours, all passing."*
+
 ### Path A — the Inspector web UI, using the config file
 
 This is the path to show if a judge wants to see the tools in a GUI. It takes

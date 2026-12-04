@@ -111,7 +111,7 @@ wall clock       : 0.75 s
 | Number | What it means |
 |---|---|
 | **19** | MCP tools exposed on the public endpoint |
-| **150** | automated tests passing |
+| **156** | automated tests passing |
 | **47/47** | submission checks passing against the live URL |
 | **0** | credentials a judge needs to call it |
 | **~1 s** | time for a full team run on the live endpoint |

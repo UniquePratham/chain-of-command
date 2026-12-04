@@ -118,7 +118,7 @@ claims unresolved             : 0
 evidence records              : 3
 model calls                   : 6
 tool calls                    : 10
-tests passing                 : 150
+tests passing                 : 156
 submission checks passing     : 47/47
 ```
 

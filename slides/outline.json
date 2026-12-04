@@ -110,9 +110,9 @@
           "detail": "Public, no login, no token"
         },
         {
-          "value": 150,
+          "value": 156,
           "label": "tests passing",
-          "detail": "Including the deployment defects"
+          "detail": "Including the client-compatibility defects"
         },
         {
           "value": 47,

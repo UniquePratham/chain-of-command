@@ -16,11 +16,15 @@ python scripts/validate_submission.py
 | What | Where |
 |---|---|
 | **MCP endpoint** (public, no key) | https://chain-of-command-sandy.vercel.app/mcp |
-| **Service info** | https://chain-of-command-sandy.vercel.app |
+| **Demo page** | https://chain-of-command-sandy.vercel.app |
+| **MCP config** | https://chain-of-command-sandy.vercel.app/mcp-config.json |
 | **GitHub repo** (private) | https://github.com/UniquePratham/chain-of-command |
 | **Docker image** (public) | `docker pull uniquepratham/chain-of-command:latest` |
 | **Slides** | `artifacts/slides/chain-of-command-deck.pdf` |
 | **Video** | `artifacts/video/chain-of-command-demo.mp4` |
+
+**Collaborator:** `Seed-Tech-New-SetUp` invited with write access on 4 Dec 2026.
+The invitation is pending until they accept it.
 
 ---
 
@@ -106,12 +110,15 @@ Bring the build to the call. `docs/demo-script.md` is written for exactly that.
 
 - [x] Endpoint code is public, containerised and verified
 - [x] Docker image published and pullable
-- [x] Slides and demo video finished
-- [x] Repo pushed, private, 17 commits, no secrets
+- [x] Slides (8 pages) and demo video finished
+- [x] Repo pushed, private, no secrets
 - [x] Endpoint deployed to a public https host
 - [x] `python scripts/validate_submission.py https://chain-of-command-sandy.vercel.app` passes 47/47
-- [ ] Collaborator invited in the GitHub web UI
-- [ ] Mentor call booked **and attended**
+- [x] `python scripts/probe_clients.py` passes 16/16 — works with ChatGPT, Claude, DeepSeek
+- [x] `python scripts/probe_edge_cases.py` passes 23/23 — refuses instead of guessing
+- [x] Collaborator `Seed-Tech-New-SetUp` invited with write access
+- [ ] **They accept the invitation** — the portal checks for access, not for an invite
+- [x] Mentor call booked **and attended**
 
 ---
 
