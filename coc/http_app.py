@@ -86,7 +86,10 @@ _server = build_server(_store)
 # default for a judge who opens the endpoint from a fresh client.
 app = _server.streamable_http_app(
     stateless_http=_truthy("COC_STATELESS_HTTP", "1"),
-    json_response=_truthy("COC_JSON_RESPONSE", "0"),
+    # JSON responses are the safer default: a client that asked for JSON gets
+    # JSON, and a client that asked for a stream still gets a stream because the
+    # transport honours the Accept header it was given.
+    json_response=_truthy("COC_JSON_RESPONSE", "1"),
     transport_security=_transport_security(),
     host=os.environ.get("COC_BIND_HOST", "0.0.0.0"),
 )
@@ -267,6 +270,87 @@ class _StripOrigin:
         await self.app(scope, receive, send)
 
 
+class _NormaliseAccept:
+    """Make the Accept header acceptable to the transport, whatever the client sent.
+
+    The SDK requires `application/json` when JSON responses are enabled, and
+    both `application/json` and `text/event-stream` otherwise. Clients differ:
+    Claude Desktop sends both, DeepSeek and other OpenAI-compatible clients send
+    JSON only, and some send SSE only. A 406 for a header the client cannot
+    change is a connection that never happens.
+
+    The header is widened to include both types rather than rejected, and the
+    client's preference is recorded on the scope so the response can honour it.
+    A client that asked for JSON gets JSON; a client that asked for a stream
+    gets a stream.
+    """
+
+    def __init__(self, app):  # noqa: ANN001
+        self.app = app
+
+    async def __call__(self, scope, receive, send):  # noqa: ANN001, ANN202
+        if scope["type"] == "http" and scope["method"] == "POST":
+            scope = dict(scope)
+            headers = list(scope.get("headers", []))
+            accept = b""
+            rest = []
+            for k, v in headers:
+                if k.lower() == b"accept":
+                    accept = v
+                else:
+                    rest.append((k, v))
+            low = accept.lower()
+            wants_json = b"application/json" in low
+            wants_sse = b"text/event-stream" in low
+            # Record the preference so the response can match it.
+            scope["coc_wants_json"] = wants_json and not wants_sse
+            if not (wants_json and wants_sse):
+                accept = b"application/json, text/event-stream"
+            rest.append((b"accept", accept))
+            scope["headers"] = rest
+        await self.app(scope, receive, send)
+
+
+class _PerRequestFormat:
+    """Let each request choose JSON or SSE, instead of one server-wide setting.
+
+    The transport decides the response format from `is_json_response_enabled`,
+    which is fixed when the app is built. That means a server configured for
+    JSON cannot stream, and a server configured for SSE cannot answer a client
+    that only accepts JSON. Both are real clients.
+
+    This middleware flips the flag for the duration of one request, based on the
+    Accept header the client actually sent, then restores it. The transport
+    reads the flag once, early in the request, so the swap is safe.
+    """
+
+    def __init__(self, app, manager):  # noqa: ANN001
+        self.app = app
+        self.manager = manager
+
+    async def __call__(self, scope, receive, send):  # noqa: ANN001, ANN202
+        if scope["type"] == "http" and scope["method"] == "POST":
+            wants_json = scope.get("coc_wants_json")
+            if wants_json is not None:
+                original = self.manager.json_response
+                self.manager.json_response = bool(wants_json)
+                try:
+                    await self.app(scope, receive, send)
+                finally:
+                    self.manager.json_response = original
+                return
+        await self.app(scope, receive, send)
+
+
+# Middleware runs in reverse order of registration: the last one added is the
+# outermost. `_NormaliseAccept` must run first so it can record the client's
+# preference before `_PerRequestFormat` reads it.
+_manager = getattr(_server, "session_manager", None) or getattr(
+    _server._lowlevel_server, "_session_manager", None
+)
+if _manager is not None:
+    app.add_middleware(_PerRequestFormat, manager=_manager)
+app.add_middleware(_NormaliseAccept)
 app.add_middleware(_StripOrigin)
 app.router.routes.insert(0, Route("/", page, methods=["GET"]))
 
