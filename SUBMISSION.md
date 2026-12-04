@@ -21,7 +21,7 @@ python scripts/validate_submission.py
 | **GitHub repo** (private) | https://github.com/UniquePratham/chain-of-command |
 | **Docker image** (public) | `docker pull uniquepratham/chain-of-command:latest` |
 | **Slides** | `artifacts/slides/chain-of-command-deck.pdf` |
-| **Video** | `artifacts/video/chain-of-command-demo.mp4` |
+| **Video** | `artifacts/video/chain-of-command-demo-2min.mp4` |
 
 **Collaborator:** `Seed-Tech-New-SetUp` invited with write access on 4 Dec 2026.
 The invitation is pending until they accept it.
@@ -68,7 +68,7 @@ docker run -p 8080:8080 uniquepratham/chain-of-command:latest   # any VPS
 **Status: finished.**
 
 - `artifacts/slides/chain-of-command-deck.pdf` — 12 slides, cinematic motion.
-- `artifacts/video/chain-of-command-demo.mp4` — 18.5 s, real CLI and dashboard.
+- `artifacts/video/chain-of-command-demo-2min.mp4` — 2:04, ten real examples from the live endpoint.
 - `docs/PITCH.md` — the outline and the shot list.
 
 Submit one labelled entry per item: "pitch deck", "3-minute demo video".

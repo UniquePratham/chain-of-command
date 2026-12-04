@@ -102,7 +102,7 @@ wall clock       : 0.75 s
 ```
 
 **If the network fails during the demo**, fall back to the recorded video at
-`artifacts/video/chain-of-command-demo.mp4`. Do not debug live.
+`artifacts/video/chain-of-command-demo-2min.mp4`. Do not debug live.
 
 ---
 

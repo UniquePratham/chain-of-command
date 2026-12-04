@@ -1,0 +1,92 @@
+[
+  {
+    "prompt": "What is a Bloom filter?",
+    "answer": "In computing, a Bloom filter is a space-efficient probabilistic data structure, conceived by Burton Howard Bloom in 1970, that is used to test whether an element is a member of a set. False positive matches are possible, but false negatives are not \u2013 in other words, a query returns either 'possibly in set' or 'definitely not in set'. [1] Compressed Bloom filters (2002): A Bloom filter is a simple space-efficient randomized data structure for representing a set in order to support membership queries. Although Bloom filters allow false positives, for many applications the space savings outweigh this drawback when the probability of an error is sufficiently low. [2]",
+    "claims": 2,
+    "sourced": 2,
+    "agents": 2,
+    "secs": 0.44,
+    "tools": 4
+  },
+  {
+    "prompt": "What is a write-ahead log?",
+    "answer": "In computer science, write-ahead logging is a family of techniques for providing atomicity and durability in database systems. A write ahead log is an append-only auxiliary disk-resident structure used for crash and transaction recovery. [1] NVWAL: Exploiting NVRAM in Write-Ahead Logging (2016): Emerging byte-addressable non-volatile memory is considered an alternative storage device for database logs that require persistency and high performance. In this work, we develop NVWAL (NVRAM Write-Ahead Logging) for SQLite. [2]",
+    "claims": 2,
+    "sourced": 2,
+    "agents": 2,
+    "secs": 0.27,
+    "tools": 4
+  },
+  {
+    "prompt": "What is the CAP theorem?",
+    "answer": "In database theory, the CAP theorem, also named Brewer's theorem after computer scientist Eric Brewer, states that any distributed data store can provide at most two of the following three guarantees: When a network partition failure happens, it must be decided whether to do one of the following: \u2022 cancel the operation and thus decrease the availability but ensure consistency \u2022 proceed with the operation and thus provide availability but risk inconsistency. This does not necessarily mean that system is highly available to its users.__###newline###__ Thus, if there is a network partition, one h [1] Perspectives on the CAP Theorem (2012): The CAP theorem is one example of a more general tradeoff between safety and liveness in unreliable systems. Viewing CAP in this context provides insight into the inherent tradeoffs and the manner in which they can be circumvented in practice. [2]",
+    "claims": 2,
+    "sourced": 2,
+    "agents": 2,
+    "secs": 0.27,
+    "tools": 4
+  },
+  {
+    "prompt": "Who was Alan Turing?",
+    "answer": "Alan Mathison Turing was an English mathematician and logician widely regarded as the father of theoretical computer science. He formalised the concepts of algorithm and computation with the Turing machine, a model of a general-purpose computer, and his contributions to cryptanalysis helped the Allies of World War II decipher messages encrypted by the German Enigma machine. [1] Alan Turing, Enigma (1994): It is only a slight exaggeration to say that the British mathematician Alan Turing (1912-1954) saved the Allies from the Nazis, invented the computer and artificial intelligence, and anticipated gay liberation by decades--all before his suicide at age forty-one. This classic biography of the founder of computer science, reissued on the centenary of his birth with a substantial new preface by the author, is the definitive account of an extraordinary mind and life. [2]",
+    "claims": 2,
+    "sourced": 2,
+    "agents": 2,
+    "secs": 0.25,
+    "tools": 4
+  },
+  {
+    "prompt": "What is a Merkle tree?",
+    "answer": "In cryptography and computer science, a hash tree or Merkle tree is a tree in which every 'leaf' node is labelled with the cryptographic hash of a data block, and every node that is not a leaf is labelled with the cryptographic hash of the labels of its child nodes. A hash tree allows efficient and secure verification of the contents of a large data structure. [1] Merkle Tree Traversal in Log Space and Time (2004) [2]",
+    "claims": 2,
+    "sourced": 2,
+    "agents": 2,
+    "secs": 0.26,
+    "tools": 4
+  },
+  {
+    "prompt": "What is consistent hashing?",
+    "answer": "In computer science, consistent hashing is a special kind of hashing such that when a hash table is resized, only K/n keys need to be remapped on average, where K is the number of keys, and n is the number of slots. [1] Web caching with consistent hashing (1999) [2]",
+    "claims": 2,
+    "sourced": 2,
+    "agents": 2,
+    "secs": 0.26,
+    "tools": 4
+  },
+  {
+    "prompt": "When was IIT Kharagpur founded and who was its first director?",
+    "answer": "The Indian Institute of Technology Kharagpur is a public institute of technology, research university, and autonomous institute established by the Government of India in Kharagpur, West Bengal. Founded in 1951, the institute is the first of the IITs to be established and is recognized as an Institute of National Importance. [1] Microelectronics Technology Development at IIT Kharagpur (1990): This paper gives a brief description of activities of the Microelectronics Centre of IIT, Kharagpur in technology development over the past few years. Standard facilities for wafer processing and mask making by an optical pattern generator have been established and IC test structures of diffused resistors, I2L cells and ring oscillators have been fabricated and tested. [2]",
+    "claims": 2,
+    "sourced": 2,
+    "agents": 4,
+    "secs": 0.37,
+    "tools": 10
+  },
+  {
+    "prompt": "What is the current time in Washington DC?",
+    "answer": "No claim survived review, so no answer is asserted.\nUnresolved items: 0",
+    "claims": 0,
+    "sourced": 0,
+    "agents": 2,
+    "secs": 0.0,
+    "tools": 0
+  },
+  {
+    "prompt": "What is my bank account balance?",
+    "answer": "No claim survived review, so no answer is asserted.\nUnresolved items: 0",
+    "claims": 0,
+    "sourced": 0,
+    "agents": 2,
+    "secs": 0.0,
+    "tools": 0
+  },
+  {
+    "prompt": "What is the flurblesnark protocol?",
+    "answer": "No claim survived review, so no answer is asserted.\nUnresolved items: 0",
+    "claims": 0,
+    "sourced": 0,
+    "agents": 2,
+    "secs": 0.36,
+    "tools": 8
+  }
+]
