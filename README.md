@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="assets/logo/logo-lockup.png" alt="Chain of Command" width="420">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/logo-lockup-dark.png">
+    <img src="assets/logo/logo-lockup.png" alt="Chain of Command" width="420">
+  </picture>
 </p>
 
 <p align="center">

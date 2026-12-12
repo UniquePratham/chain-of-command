@@ -34,16 +34,27 @@ QUIET = (138, 144, 153)
 
 
 def trim(im: Image.Image, pad_ratio: float = 0.06) -> Image.Image:
-    """Crop to the artwork, then add an even margin."""
+    """Crop to the artwork, clear the white ground, then add an even margin.
+
+    The generated mark sits on a white canvas. Cropping alone keeps that white,
+    which becomes a visible box on a dark page. Near-white pixels are cleared to
+    transparent here, so every derived asset works on any background.
+    """
     im = im.convert("RGBA")
-    # Treat near-white as background so the trim finds the mark, not the canvas.
     px = im.load()
     w, h = im.size
-    minx, miny, maxx, maxy = w, h, 0, 0
+
+    # Clear the white ground first, so the trim below finds only the mark.
     for y in range(h):
         for x in range(w):
             r, g, b, a = px[x, y]
-            if a > 8 and not (r > 244 and g > 244 and b > 244):
+            if a > 8 and r > 238 and g > 238 and b > 238:
+                px[x, y] = (0, 0, 0, 0)
+
+    minx, miny, maxx, maxy = w, h, 0, 0
+    for y in range(h):
+        for x in range(w):
+            if px[x, y][3] > 8:
                 if x < minx:
                     minx = x
                 if y < miny:
@@ -74,13 +85,22 @@ def on_ground(mark: Image.Image, colour: tuple[int, int, int], size: int) -> Ima
 
 
 def recolour(mark: Image.Image, ink: tuple[int, int, int], accent: tuple[int, int, int]) -> Image.Image:
-    """Swap the near-black for `ink` and the green for `accent`."""
+    """Swap the near-black for `ink` and the green for `accent`, and drop white.
+
+    The generated mark sits on a white ground. Left in, that ground becomes a
+    white box on a dark page, which is exactly what a dark-mode README shows.
+    Near-white pixels are made transparent so the mark works on any background.
+    """
     out = mark.copy()
     px = out.load()
     for y in range(out.height):
         for x in range(out.width):
             r, g, b, a = px[x, y]
             if a < 8:
+                continue
+            # White ground -> transparent.
+            if r > 238 and g > 238 and b > 238:
+                px[x, y] = (0, 0, 0, 0)
                 continue
             # green: g clearly above r and b
             if g > r + 25 and g > b + 15:
