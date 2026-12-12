@@ -11,3 +11,7 @@ artifacts/dashboard/
 .DS_Store
 Thumbs.db
 .vercel
+
+# Local archive of organiser-supplied material, not part of the project
+_archive/
+

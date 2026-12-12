@@ -1,7 +1,11 @@
-# Submission checklist
+# Submission record
 
-The four things SEED Hackathon 2026 requires, and exactly where this project
-stands on each.
+What SEED Hackathon 2026 required, and where this project stood on each.
+
+**Outcome:** selected as one of **34 teams from 800+ abstracts** on the strength
+of the abstract. The final submission was not filed before the 8 December 2026
+deadline, so the team did not proceed to judging. The work below is complete and
+verified; only the portal submission was missed.
 
 Run this at any time to see the machine-checked status:
 
@@ -106,19 +110,23 @@ Bring the build to the call. `docs/demo-script.md` is written for exactly that.
 
 ---
 
-## Before you send anything
+## Final state
+
+Everything the rules asked for was built and verified. The portal submission was
+not filed before the deadline.
 
 - [x] Endpoint code is public, containerised and verified
 - [x] Docker image published and pullable
-- [x] Slides (8 pages) and demo video finished
+- [x] Slides (8 pages) and demo video (2:04) finished
 - [x] Repo pushed, private, no secrets
 - [x] Endpoint deployed to a public https host
 - [x] `python scripts/validate_submission.py https://chain-of-command-sandy.vercel.app` passes 47/47
 - [x] `python scripts/probe_clients.py` passes 16/16 — works with ChatGPT, Claude, DeepSeek
 - [x] `python scripts/probe_edge_cases.py` passes 23/23 — refuses instead of guessing
+- [x] `python scripts/measure_value.py` — 100% source rate vs 0% for a single agent
 - [x] Collaborator `Seed-Tech-New-SetUp` invited with write access
-- [ ] **They accept the invitation** — the portal checks for access, not for an invite
 - [x] Mentor call booked **and attended**
+- [ ] **Portal submission filed** — missed the 8 December 2026, 6:00 pm IST deadline
 
 ---
 
